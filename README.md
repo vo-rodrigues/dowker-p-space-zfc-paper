@@ -2,6 +2,8 @@
 
 **Vinicius de Oliveira Rodrigues** and **Rodrigo Rey Carvalho**
 
+[![Download the preprint (PDF)](https://img.shields.io/badge/Read_the_preprint-PDF-0969DA?style=for-the-badge)](https://vo-rodrigues.github.io/dowker-p-space-zfc-paper/dowker-preprint.pdf)
+
 [GitHub Pages deployments](../../deployments) ·
 [Paper sources](main.tex) ·
 [Citation metadata](CITATION.cff)
