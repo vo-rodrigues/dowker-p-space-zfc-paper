@@ -1,4 +1,4 @@
-# A ZFC Dowker P-space of cardinality ℵ₂
+# A Dowker P-space of cardinality ℵ₂ in ZFC
 
 **Vinicius de Oliveira Rodrigues** and **Rodrigo Rey Carvalho**
 
@@ -40,7 +40,7 @@ with its sections in [sections/](sections/) and its bibliography in
 ```bibtex
 @unpublished{rodriguescarvalho2026dowker,
   author = {de Oliveira Rodrigues, Vinicius and Carvalho, Rodrigo Rey},
-  title  = {A {ZFC} {Dowker} {$P$}-space of cardinality {$\aleph_2$}},
+  title  = {A {Dowker} {$P$}-space of cardinality {$\aleph_2$} in {ZFC}},
   year   = {2026},
   note   = {Preprint}
 }

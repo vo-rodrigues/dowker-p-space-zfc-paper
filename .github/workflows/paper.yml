@@ -50,7 +50,7 @@ jobs:
           <!doctype html>
           <html lang="en">
           <meta charset="utf-8">
-          <title>A ZFC Dowker P-space of cardinality ℵ₂</title>
+          <title>A Dowker P-space of cardinality ℵ₂ in ZFC</title>
           <meta http-equiv="refresh" content="0; url=dowker-preprint.pdf">
           <p><a href="dowker-preprint.pdf">Read the development PDF</a></p>
           </html>
