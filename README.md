@@ -16,7 +16,7 @@ $\aleph_2$ and of character $\aleph_1$ which is collectionwise ultranormal.
 We also construct, from the existence of an $\mathrm{HFD}_w$ matrix, a Dowker
 space of cardinality $\aleph_1$ which is collectionwise ultranormal. We show
 that the existence of an $\mathrm{HFD}_w$, and hence of such a space, follows
-from $\operatorname{add}(\mathcal M)=\aleph_1$. It also follows that the
+from $\mathrm{add}(\mathcal M)=\aleph_1$. It also follows that the
 existence of a Dowker space of cardinality $\aleph_1$ is consistent with
 $\mathrm{MA}+\neg\mathrm{CH}$.
 
