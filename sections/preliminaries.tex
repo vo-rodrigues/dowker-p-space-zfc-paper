@@ -1,0 +1,78 @@
+\section{Preliminaries}\label{sec:preliminaries}
+We do not consider $0$ to be a limit ordinal.
+
+Recall that a \emph{club} (\textbf{cl}osed and \textbf{u}n\textbf{b}ounded set) in a limit ordinal $\kappa$ is an unbounded set which is closed in the order topology, that is, it contains the supremum of each of its nonempty bounded subsets. A subset of $\kappa$ is \emph{stationary} if it meets every club in $\kappa$ \cite[Definition~8.1]{Jech}.
+If $\kappa$ is regular and uncountable, the intersection of fewer
+than $\kappa$ clubs in $\kappa$ is a club (see e.g. \cite[Theorem~8.3]{Jech} or \cite[Section~III.6]{Kunen}).
+
+In this paper, we consider an ideal $\mathcal I$ on a set $X$ to be a collection of subsets of $X$ that is $\subseteq$-closed downwards, contains the empty set and is closed under finite unions.
+Thus, we allow $\mathcal I$ to be $\mathcal P(X)$.
+If $\mathcal I\neq\mathcal P(X)$, we say that $\mathcal I$ is a \emph{proper} ideal on $X$.
+For every collection $\mathcal Z$ of subsets of $X$, there exists the smallest ideal on $X$ containing $\mathcal Z$, called the \emph{ideal generated} by $\mathcal Z$.
+
+Given an ideal $\mathcal I$ on a set $X$, we say that a subset $E$ of $X$ is \emph{$\mathcal I$-positive} if $E\in\mathcal I^+=\mathcal P(X)\setminus\mathcal I$.
+
+
+Let $\lambda$ and $\kappa$ be infinite regular cardinals with $\lambda<\kappa$. Write $E^\kappa_{\lambda}=\{\delta<\kappa:\cf(\delta)=\lambda\}$.
+It is well known that, under these conditions, $E^\kappa_{\lambda}$ is a stationary subset of $\kappa$ (see e.g. \cite[p.~94, following (8.4)]{Jech}).
+
+\begin{definition}
+We say that a stationary subset $T$ of a regular uncountable cardinal $\theta$
+\emph{reflects at} $\beta<\theta$ if $\cf(\beta)>\omega$ and
+$T\cap\beta$ is stationary in $\beta$, meaning that it meets every club
+in $\beta$. We say that $T$ is \emph{reflecting} if it reflects at some
+$\beta<\theta$, and \emph{nonreflecting} otherwise.
+\end{definition}
+
+As mentioned, for example, in \cite[Introduction]{RinotShalev}, it is well known that $E^{\lambda^+}_{\lambda}$ is a nonreflecting
+stationary subset of $\lambda^+$ for every infinite regular cardinal
+$\lambda$.
+For the sake of completeness, we sketch a proof below.
+
+\begin{lemma}\label{lem:nonreflection}
+Let $\lambda$ be an infinite regular cardinal. For every nonzero limit
+ordinal $\beta<\lambda^+$, there exists
+$\bar d=\langle d_\xi:\xi<\cf(\beta)\rangle$ in $\beta$ with the
+following properties.
+\begin{enumerate}[label=(\roman*)]
+  \item $\bar d$ is unbounded in $\beta$.
+  \item $\bar d$ is strictly increasing.
+  \item $\bar d$ is continuous, that is,
+    $d_\xi=\sup_{\eta<\xi}d_\eta$ at every nonzero limit $\xi<\cf(\beta)$.
+  \item $d_0=0$ and $d_\xi\notin E^{\lambda^+}_{\lambda}$ for all
+    $\xi<\cf(\beta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix an unbounded sequence
+$\langle e_\xi:\xi<\cf(\beta)\rangle$ in $\beta$.
+We proceed recursively.
+Let $d_0=0$.
+At a successor stage $\xi+1<\cf(\beta)$, let
+$d_{\xi+1}=\max\{d_\xi,e_\xi\}+1$, which is below $\beta$ as $\beta$ is
+a limit ordinal. At a nonzero limit stage $\xi<\cf(\beta)$, put
+$d_\xi=\sup_{\eta<\xi}d_\eta$. Then $d_\xi<\beta$ since
+$\xi<\cf(\beta)$, and $\cf(d_\xi)\leq |\xi|<\lambda$ since
+$\xi<\cf(\beta)\leq\lambda$.
+Thus every $d_\xi$ lies outside $E^{\lambda^+}_{\lambda}$, since it is
+zero, a successor, or of cofinality less than $\lambda$. The sequence
+is unbounded since $e_\xi<d_{\xi+1}$ for every $\xi<\cf(\beta)$.
+\end{proof}
+
+\begin{corollary}\label{cor:nonreflection}
+Let $\lambda$ be an infinite regular cardinal. For every nonzero limit
+ordinal $\beta<\lambda^+$, the set $E^{\lambda^+}_{\lambda}\cap\beta$
+is nonstationary in $\beta$. In particular, $E^{\lambda^+}_{\lambda}$
+is a nonreflecting stationary subset of $\lambda^+$.
+\end{corollary}
+
+\begin{proof}
+As recalled above, $E^{\lambda^+}_{\lambda}$ is stationary in $\lambda^+$.
+
+Fix a nonzero limit ordinal $\beta<\lambda^+$ and let $\bar d=\langle d_\xi:\xi<\cf(\beta)\rangle$ be as in
+Lemma~\ref{lem:nonreflection}. Then $\{d_\xi:\xi<\cf(\beta)\}$
+is closed in $\beta$ by continuity, unbounded in $\beta$ by cofinality,
+and disjoint from $E^{\lambda^+}_{\lambda}$. Thus
+$E^{\lambda^+}_{\lambda}\cap\beta$ misses a club in $\beta$.
+\end{proof}

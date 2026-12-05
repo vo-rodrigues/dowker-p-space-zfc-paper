@@ -1,0 +1,689 @@
+\section{A Dowker \texorpdfstring{$P$}{P}-space from minimal walks}\label{sec:p-space}
+
+In this section, we prove Theorem~\ref{thm:main} by constructing a Dowker $P$-space of cardinality $\aleph_2$ in $\ZFC$.
+
+Following the notation of \cite{TodorcevicWalks}, we fix the following $C$-sequence for the rest of this section.
+
+\begin{definition}
+Choose $\langle C_\nu:\nu<\omega_2\rangle$ as follows.
+\begin{itemize}
+  \item $C_0=\varnothing$.
+  \item If $\nu=\xi+1$, put $C_\nu=\{\xi\}$.
+  \item If $\nu$ is a nonzero limit ordinal, use
+    Corollary~\ref{cor:nonreflection} to choose a club $C_\nu$ in $\nu$ such that
+    $C_\nu\subseteq\nu\setminus E^{\omega_2}_{\omega_1}$.
+\end{itemize}
+Thus, for every limit ordinal $\nu<\omega_2$, the set $C_\nu$ \emph{avoids}
+$E^{\omega_2}_{\omega_1}$.
+\end{definition}
+
+\begin{definition}
+The integer $\rho_2(\alpha, \beta)\in \omega$ is recursively defined for $\alpha\leq \beta<\omega_2$ as follows:
+\begin{itemize}
+    \item $\rho_2(\alpha,\alpha)=0$,
+    \item if $\alpha<\beta$, then $\rho_2(\alpha,\beta)=1+\rho_2(\alpha,\min(C_\beta\setminus\alpha))$.
+\end{itemize}
+\end{definition}
+
+
+The following appears implicit in \cite[Section~8.2]{TodorcevicWalks}.
+We prove it for the convenience of the reader.
+
+\begin{proposition}\label{prop:walk-factor}
+Let $\delta\in E^{\omega_2}_{\omega_1}$ and $\delta\leq\eta<\omega_2$.
+There exists $\gamma<\delta$ such that for every $\gamma\leq\xi\leq\delta$, $\rho_2(\xi,\eta)=\rho_2(\delta,\eta)+\rho_2(\xi,\delta)$.
+\end{proposition}
+
+\begin{proof}
+Fix $\delta\in E^{\omega_2}_{\omega_1}$ and proceed by induction on $\eta$.
+If $\eta=\delta$, take $\gamma=0$ since $\rho_2(\delta,\delta)=0$.
+
+Suppose $\delta<\eta$ and let $\eta'=\min(C_\eta\setminus\delta)$ be the first
+step of the minimal walk from $\eta$ to $\delta$. Thus $\delta\leq\eta'<\eta$.
+
+We have $\sup(C_\eta\cap\delta)<\delta$, since $\delta$ is not a limit point of $C_\eta$.
+
+By the induction hypothesis for $\eta'$, choose $\gamma_0<\delta$ such that
+$\rho_2(\xi,\eta')=\rho_2(\delta,\eta')+\rho_2(\xi,\delta)$ whenever
+$\gamma_0\leq\xi\leq\delta$. Let
+$\gamma=\max\{\gamma_0,\sup(C_\eta\cap\delta)+1\}$.
+As $\delta$ is a limit ordinal, $\gamma<\delta$.
+
+Now fix $\gamma\leq\xi\leq\delta$. By the choice of $\gamma$, 
+$[\xi,\delta)\cap C_\eta=\varnothing$. Hence
+$\min(C_\eta\setminus\xi)=\min(C_\eta\setminus\delta)=\eta'$. Thus, by the choice of $\gamma_0$, since $\gamma_0\leq\gamma\leq\xi\leq\delta$, we have
+\[
+\begin{aligned}
+  \rho_2(\xi,\eta)
+  &=1+\rho_2(\xi,\eta')\\
+  &=1+\rho_2(\delta,\eta')+\rho_2(\xi,\delta)\\
+  &=\rho_2(\delta,\eta)+\rho_2(\xi,\delta).
+\end{aligned}
+\]
+\end{proof}
+
+Now we are ready to define our topological space and proceed to prove Theorem~\ref{thm:main}.
+\begin{definition}\label{def:space-omega-2}
+Let $X=\omega_2\times\mathbb Z$. For $\beta<\omega_2$, write $X_{\leq\beta}=(\beta+1)\times\mathbb Z$ and $X_{>\beta}=(\omega_2\setminus(\beta+1))\times\mathbb Z$.
+A set $U\subseteq X$ is \emph{open} if
+\[
+  \forall (\delta,j)\in U\cap(E^{\omega_2}_{\omega_1}\times\mathbb Z)\;
+  \exists\gamma<\delta\;
+  \forall\xi\in\delta\setminus\gamma\;
+  \left(\xi,j+\rho_2(\xi,\delta)\right)\in U.
+\]
+
+For each $(\delta,j)\in X$, define $\mathcal B(\delta,j)$ as
+follows.
+\begin{itemize}
+  \item If $\delta\notin E^{\omega_2}_{\omega_1}$, let
+    $\mathcal B(\delta,j)=\{\{(\delta,j)\}\}$.
+  \item If $\delta\in E^{\omega_2}_{\omega_1}$, let
+    $\mathcal B(\delta,j)=\{G(\delta,j,\gamma):\gamma
+    \text{ is a successor ordinal and }\gamma<\delta\}$, where
+    \[
+      G(\delta,j,\gamma)=\{(\delta,j)\}\cup
+      \{(\xi,j+\rho_2(\xi,\delta)):\gamma\leq\xi<\delta\}.
+    \]
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:topology}
+The open sets defined above form a topology on $X$. Moreover, for each
+$(\delta,j)\in X$, the collection $\mathcal B(\delta,j)$ is a local base at
+$(\delta,j)$ in this topology.
+\end{lemma}
+
+\begin{proof}
+We check the topology axioms.
+\begin{itemize}[leftmargin=\parindent]
+  \item $\emptyset$ is vacuously open. To see that $X$ is open, fix
+    $(\delta,j)\in E^{\omega_2}_{\omega_1}\times\mathbb Z$.
+    We may take $\gamma=0$, since $\delta>0$ and
+    $(\xi,j+\rho_2(\xi,\delta))\in X$ for every $\xi\in\delta$.
+  \item
+    Let $\mathcal U$ be a collection of open sets.
+    Fix
+    $(\delta,j)\in (\bigcup\mathcal U)\cap(E^{\omega_2}_{\omega_1}\times\mathbb Z)$.
+    Choose $U \in \mathcal U$ with $(\delta,j)\in U$. Since $U$ is open, there
+    exists $\gamma<\delta$ such that $(\xi,j+\rho_2(\xi,\delta))\in U$
+    for every $\xi\in\delta\setminus\gamma$. As $U\subseteq\bigcup\mathcal U$, the same
+    $\gamma$ witnesses the condition for openness of $\bigcup \mathcal U$ at $(\delta,j)$.
+  \item Let $U_0$ and $U_1$ be open and fix
+    $(\delta,j)\in (U_0\cap U_1)\cap(E^{\omega_2}_{\omega_1}\times\mathbb Z)$.
+    For each $i<2$, choose $\gamma_i<\delta$ such that
+    $(\xi,j+\rho_2(\xi,\delta))\in U_i$ whenever $\xi\in\delta\setminus\gamma_i$.
+    Let $\gamma=\max\{\gamma_0,\gamma_1\}<\delta$.
+    If $\xi\in\delta\setminus\gamma$, then $\gamma_0\leq\xi$ and $\gamma_1\leq\xi$,
+    so $(\xi,j+\rho_2(\xi,\delta))\in U_0\cap U_1$.
+    Thus $U_0\cap U_1$ is open.
+\end{itemize}
+
+Fix $(\delta,j)\in X$.
+We now verify that $\mathcal B(\delta,j)$ is a local base at $(\delta,j)$.
+If $\delta\notin E^{\omega_2}_{\omega_1}$, the singleton $\{(\delta,j)\}$
+is open because it has no point whose first coordinate is in
+$E^{\omega_2}_{\omega_1}$. Since the singleton is contained in every
+open set containing $(\delta,j)$ and since $(\delta,j)\in\{(\delta,j)\}$, $\mathcal B(\delta,j)$ is a local base at $(\delta,j)$.
+
+Now suppose $\delta\in E^{\omega_2}_{\omega_1}$. If $U$ is an open set
+containing $(\delta,j)$, choose a successor ordinal $\gamma<\delta$
+witnessing openness at $(\delta,j)$. This is possible because $\delta$ is a
+limit ordinal and increasing a cutoff preserves the condition for openness.
+Then $(\xi,j+\rho_2(\xi,\delta))\in U$ whenever
+$\xi\in\delta\setminus\gamma$. Together with $(\delta,j)\in U$, this implies that
+$G(\delta,j,\gamma)\subseteq U$. Since each $G(\delta,j,\gamma)$
+contains $(\delta,j)$, it remains to show that these sets are open.
+
+Fix a successor ordinal $\gamma<\delta$ and let
+$(\xi,k)\in G(\delta,j,\gamma)\cap(E^{\omega_2}_{\omega_1}\times\mathbb Z)$.
+If $(\xi,k)=(\delta,j)$, then for every $\alpha\in\delta\setminus\gamma$, we have
+$(\alpha,j+\rho_2(\alpha,\delta))\in G(\delta,j,\gamma)$ by
+definition, so $\gamma$ witnesses the condition for openness at
+$(\delta,j)$.
+
+Otherwise, $\xi\in\delta\setminus\gamma$ and $k=j+\rho_2(\xi,\delta)$.
+Since $\gamma$ is a successor ordinal and $\xi\in E^{\omega_2}_{\omega_1}$,
+we have $\gamma<\xi$. Proposition~\ref{prop:walk-factor} gives
+$\theta<\xi$ such that
+$\rho_2(\alpha,\delta)=\rho_2(\xi,\delta)+\rho_2(\alpha,\xi)$
+for every $\alpha\in\xi\setminus\theta$. Let $\gamma'=\max\{\gamma,\theta\}$.
+Then $\gamma'<\xi$, and for every $\alpha\in\xi\setminus\gamma'$ we have
+\[
+ k+\rho_2(\alpha,\xi)
+ =j+\rho_2(\xi,\delta)+\rho_2(\alpha,\xi)
+ =j+\rho_2(\alpha,\delta).
+\]
+Since $\gamma\leq\gamma'\leq\alpha<\xi<\delta$, the point
+$(\alpha,j+\rho_2(\alpha,\delta))$ belongs to $G(\delta,j,\gamma)$.
+Thus $\gamma'$ witnesses the condition for openness at $(\xi,k)$.
+It follows that $G(\delta,j,\gamma)$ is open. Therefore
+$\mathcal B(\delta,j)$ is a local base at $(\delta,j)$.
+\end{proof}
+
+
+\begin{proposition}\label{prop:walk-space}
+The space $X$ has the following properties.
+\begin{enumerate}[label=(\roman*)]
+  \item Each $X_{\leq\beta}$ is clopen in $X$.
+  \item Each basic open set is clopen, so $X$ is zero-dimensional.
+  \item $X$ is Hausdorff.
+  \item $X$ is a $P$-space.
+  \item Each $X_{\leq\beta}$ is Lindel\"of.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(i)} For each $(\eta,k)\in X_{\leq\beta}$, every basic neighborhood of
+$(\eta,k)$ is contained in $X_{\leq\beta}$. Thus $X_{\leq\beta}$ is open.
+If $(\eta,k)\notin X_{\leq\beta}$, then $\eta>\beta$. If
+$\eta\notin E^{\omega_2}_{\omega_1}$, the open singleton $\{(\eta,k)\}$ is
+disjoint from $X_{\leq\beta}$. Otherwise, $\eta$ is a limit ordinal, so
+$\beta+1<\eta$ and $G(\eta,k,\beta+1)$ is disjoint from $X_{\leq\beta}$.
+Thus $X_{\leq\beta}$ is also closed.
+
+\textbf{(ii)} By Lemma~\ref{lem:topology}, it remains to show that each basic
+open set is closed. Suppose first that $\delta\notin E^{\omega_2}_{\omega_1}$.
+We must show that $\{(\delta,j)\}$ is closed. Fix $(\eta,k)\neq(\delta,j)$.
+If $\eta>\delta$, the open set
+$X_{>\delta}$ contains $(\eta,k)$ and misses $\{(\delta,j)\}$.
+If $\eta<\delta$, then $(\eta,k)\in X_{\leq \eta}$ and $X_{\leq \eta}$ is disjoint from $\{(\delta,j)\}$.
+Finally, if $\eta=\delta$, then $\{(\eta,k)\}$ is an open neighborhood of $(\eta,k)$ disjoint from $\{(\delta,j)\}$.
+
+Suppose now that $\delta\in E^{\omega_2}_{\omega_1}$ and let $\gamma<\delta$
+be a successor ordinal and $j\in \mathbb Z$. We must show that $G(\delta,j,\gamma)$ is closed.
+Let $(\eta,k)\notin G(\delta,j,\gamma)$.
+We shall exhibit an open neighborhood of $(\eta,k)$ disjoint from $G(\delta,j,\gamma)$.
+
+If $\eta>\delta$, consider $X_{>\delta}$.
+If $\eta<\gamma$, consider $X_{\leq\eta}$.
+If $\eta\notin E^{\omega_2}_{\omega_1}$, consider $\{(\eta,k)\}$.
+The only case remaining is when $\gamma\leq\eta\leq\delta$ and
+$\eta\in E^{\omega_2}_{\omega_1}$. Since $\gamma$ is a successor ordinal,
+$\gamma<\eta$. Choose a successor ordinal $\gamma'$ with
+$\gamma\leq\gamma'<\eta$ such that, for every $\xi\in\eta\setminus\gamma'$,
+\[
+  \rho_2(\xi,\delta)=\rho_2(\eta,\delta)+\rho_2(\xi,\eta).
+\]
+Such a $\gamma'$ exists by Proposition~\ref{prop:walk-factor}.
+Since $(\eta,k)\notin G(\delta,j,\gamma)$, we have
+$k\neq j+\rho_2(\eta,\delta)$. Hence for every $\xi\in\eta\setminus\gamma'$,
+\[
+  k+\rho_2(\xi,\eta)
+  \neq j+\rho_2(\eta,\delta)+\rho_2(\xi,\eta)
+  =j+\rho_2(\xi,\delta).
+\]
+Thus $G(\eta,k,\gamma')$ is disjoint from $G(\delta,j,\gamma)$, since given $(\xi, k+\rho_2(\xi,\eta))\in G(\eta,k,\gamma')$, it is not of the form $(\xi,j+\rho_2(\xi,\delta))$.
+It follows that $G(\delta,j,\gamma)$ is closed.
+
+\textbf{(iii)} Let $(\delta_0,j_0)$ and $(\delta_1,j_1)$ be distinct points
+of $X$. Without loss of generality, assume $\delta_0\leq\delta_1$. If
+$\delta_0<\delta_1$, then $X_{\leq\delta_0}$ is a clopen set separating the two points. If $\delta_0=\delta_1$, then any basic neighborhood of $(\delta_0,j_0)$ is a clopen set separating it from $(\delta_1,j_1)$.
+
+\textbf{(iv)} Let $\langle U_n:n<\omega\rangle$ be a sequence of open sets and let $W=\bigcap_{n\in\omega}U_n$. We show that $W$ is open.
+Fix $(\delta,j)\in W$.
+
+If $\delta\notin E^{\omega_2}_{\omega_1}$, then
+$\{(\delta,j)\}$ is open and is contained in $W$. Otherwise, for each $n \in \omega$, let $\gamma_n<\delta$ be such that
+$G(\delta,j,\gamma_n)\subseteq U_n$.
+Let $\gamma=(\sup_{n<\omega}\gamma_n)+1$. Since $\cf(\delta)=\omega_1$, it follows that $\gamma<\delta$. Then
+\[
+  G(\delta,j,\gamma)\subseteq
+  \bigcap_{n<\omega}G(\delta,j,\gamma_n)
+  \subseteq\bigcap_{n<\omega}U_n=W.
+\]
+Thus $W$ is open.
+
+\textbf{(v)} We proceed by induction on $\beta$.
+$X_{\leq 0}$ is countable, and therefore Lindel\"of. At a successor stage $\beta+1$, notice that $X_{\leq\beta+1}=X_{\leq\beta}\cup(\{\beta+1\}\times\mathbb Z)$, and therefore is the union of two Lindel\"of spaces.
+Now assume that $\beta$ is a limit ordinal and that $X_{\leq\xi}$ is Lindel\"of for every $\xi<\beta$.
+
+If $\cf(\beta)=\omega$, then, by letting $(\xi_n:n<\omega)$ be a cofinal sequence in $\beta$, we have $X_{\leq\beta}=\bigcup_{n<\omega}X_{\leq\xi_n}\cup(\{\beta\}\times\mathbb Z)$, which is a countable union of Lindel\"of spaces.
+
+Suppose $\cf(\beta)=\omega_1$ and let $\mathcal U$ be an open cover of
+$X_{\leq\beta}$.
+Since $(\beta, j)\in X_{\leq\beta}$ for each $j\in\mathbb Z$, there exists $U_j\in\mathcal U$ such that $(\beta, j)\in U_j$.
+Since $U_j$ is open, choose a successor ordinal $\gamma_j<\beta$ such that $G(\beta,j,\gamma_j)\subseteq U_j$.
+Then $\gamma=(\sup_{j\in\mathbb Z}\gamma_j)+1<\beta$. For every $\xi$ such that
+$\gamma\leq\xi<\beta$ and every $k\in\mathbb Z$, the point $(\xi,k)$ is in
+$G(\beta, j, \gamma_{j})\subseteq U_{j}$, where $j=k-\rho_2(\xi,\beta)$. Thus,
+$[\gamma,\beta]\times\mathbb Z\subseteq\bigcup_{j\in\mathbb Z}U_j$.
+By the inductive hypothesis, a countable
+subcollection of $\mathcal U$ covers $X_{\leq\gamma}$, completing the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:transport}
+For any countable family $\mathcal F$ of closed subsets of $X$, there exist
+$\gamma<\omega_2$ and a stationary set $E\subseteq E^{\omega_2}_{\omega_1}\setminus\gamma$
+such that for all $F\in\mathcal F$, $\eta\in E$, $j\in\mathbb Z$ and $\xi\in \eta\setminus \gamma$, we have
+\[
+  (\xi,j)\in F\quad\Longrightarrow\quad(\eta,j-\rho_2(\xi,\eta))\in F.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $\eta\in E^{\omega_2}_{\omega_1}$ and each
+$(F,k)\in\mathcal F\times\mathbb Z$ with $(\eta,k)\notin F$, choose a
+successor ordinal $\gamma_{\eta,F,k}<\eta$ such that
+\[
+  G(\eta,k,\gamma_{\eta,F,k})\cap F=\varnothing,
+\]
+which exists since
+$\mathcal B(\eta,k)$ is a local base at $(\eta,k)$.
+For each $\eta$, let
+\[
+\Gamma_\eta=\{\gamma_{\eta,F,k}:(F,k)\in\mathcal F\times\mathbb Z\text{ and }(\eta,k)\notin F\},
+\] and put $h(\eta)=\sup(\Gamma_\eta)+1$. Since $\Gamma_\eta$ is countable and
+$\cf(\eta)=\omega_1$, we have $h(\eta)<\eta$. By Fodor's lemma, there exist a stationary set
+$E\subseteq E^{\omega_2}_{\omega_1}$ and a successor ordinal
+$\gamma<\omega_2$ such that $h(\eta)=\gamma$ for every $\eta\in E$.
+In particular, $\gamma<\eta$ for each $\eta\in E$. For every
+$F\in\mathcal F$ and $k\in\mathbb Z$ with $(\eta,k)\notin F$, we have
+\[
+  G(\eta,k,\gamma)\subseteq G(\eta,k,\gamma_{\eta,F,k})\subseteq X\setminus F.
+\]
+
+Fix $F\in\mathcal F$, $\eta\in E$, $\gamma\leq\xi<\eta$, and
+$j\in\mathbb Z$. Let $k=j-\rho_2(\xi,\eta)$ and suppose, proceeding by contrapositive, that $(\eta,k)\notin F$.
+Since $\xi\in\eta\setminus\gamma$ and $k+\rho_2(\xi,\eta)=j$, we have
+$(\xi,j)\in G(\eta,k,\gamma)\subseteq X\setminus F$, so $(\xi,j)\notin F$.
+\end{proof}
+
+\begin{lemma}\label{lem:walk-equal-length}
+Let $E\subseteq\omega_2$ be unbounded.
+There exists a positive integer $d$ such that for every $\theta<\omega_2$
+there exist $\alpha,\beta,\gamma\in E$ with $\theta<\alpha<\beta<\gamma$,
+$\rho_2(\alpha,\beta)=\rho_2(\alpha,\gamma)$, and $\rho_2(\beta,\gamma)=d$.
+\end{lemma}
+
+\begin{proof}
+Suppose that no positive integer $d$ works for every $\theta<\omega_2$.
+For each $d\geq 1$, choose $\theta_d<\omega_2$ so that no triple
+$\theta_d<\alpha<\beta<\gamma$ in $E$ satisfies both
+$\rho_2(\alpha,\beta)=\rho_2(\alpha,\gamma)$ and $\rho_2(\beta,\gamma)=d$.
+By the regularity of $\omega_2$, we have
+$\theta_*=\sup_{d\geq 1}\theta_d<\omega_2$.
+
+Fix any $\alpha_*\in E$ above $\theta_*$. There exist $\omega_2$ many
+members of $E$ above $\alpha_*$, and $\rho_2(\alpha_*,\cdot)$ takes
+values in $\omega$. Thus we can choose $\beta_*, \gamma_*\in E$ such that $\alpha_*<\beta_*<\gamma_*$ and $\rho_2(\alpha_*,\beta_*)=\rho_2(\alpha_*,\gamma_*)$.
+Let $d_*=\rho_2(\beta_*,\gamma_*)>0$. Since
+$\theta_{d_*}\leq\theta_*<\alpha_*$, the triple
+$(\alpha_*,\beta_*,\gamma_*)$ contradicts the choice of $\theta_{d_*}$.
+\end{proof}
+
+\begin{lemma}\label{lem:walk-finite-bound}
+There exists $N\in\omega$ such that every collection
+$\mathcal F$ of pairwise disjoint closed subsets of $X$ with $|F|=\omega_2$ for every
+$F\in\mathcal F$ satisfies $|\mathcal F|\leq N$.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. For each positive integer $n$, fix a collection $\mathcal F_n$ of $n$ pairwise disjoint closed subsets of $X$ each of size $\omega_2$. Apply
+Lemma~\ref{lem:transport} to the countable family
+$\mathcal F=\bigcup_{n\geq 1}\mathcal F_n$ and fix the resulting
+$\gamma$ and $E$.
+
+Since $E$ is stationary, $E$ is unbounded. Apply
+Lemma~\ref{lem:walk-equal-length} to $E$ and fix the resulting $d$.
+For each $F\in\mathcal F_{d+1}$, since $F$ has size $\omega_2$, choose
+$(\xi_F,j_F)\in F$ with $\xi_F\geq\gamma$. Choose $\eta_0\in E$ greater than
+every $\xi_F$. By Lemma~\ref{lem:transport}, each $F\in\mathcal F_{d+1}$
+contains the point $x_F = (\eta_0,j_F-\rho_2(\xi_F,\eta_0))$.
+
+By the pigeonhole principle, there are distinct $H,K\in\mathcal F_{d+1}$
+such that the second coordinates $h_0$ and $k_0$ of $x_H$ and $x_K$,
+respectively, are congruent modulo $d$. If $h_0=k_0$, then
+$x_H=x_K\in H\cap K$, a contradiction. Interchanging $H$ and $K$ if
+necessary, we may assume $h_0>k_0$. Thus $h_0-k_0=md$ for some positive
+integer $m$.
+
+Fix $x_H$ and $x_K$ as above. We construct inductively $(\eta_i,h_i)\in H$ and $(\eta_i,k_i)\in K$ for $i\leq m$ satisfying the following conditions:
+\begin{enumerate}[label=(\roman*)]
+  \item $(\eta_0,h_0)=x_H$ and $(\eta_0,k_0)=x_K$;
+  \item $\eta_i\in E$;
+  \item $h_i-k_i=(m-i)d$;
+  \item $\gamma\leq\eta_i<\eta_{i+1}$ for $i<m$;
+  \item for each $i<m$, there exists $r\in\omega$ such that, for every
+    $F\in\mathcal F$ and $t\in\mathbb Z$,
+    \[
+      (\eta_i,t)\in F\quad\Longrightarrow\quad
+      \{(\eta_{i+1},t-r),(\eta_{i+1},t-r-d)\}\subseteq F.
+    \]
+\end{enumerate}
+For $i=0$ notice that $h_0-k_0=md=(m-0)d$ by the choice of $x_H$ and $x_K$, and that $\gamma\leq\eta_0$ since $\gamma\leq\xi_H<\eta_0$. 
+
+Suppose the points have been constructed for all $i\leq j$, where $j<m$.
+Applying Lemma~\ref{lem:walk-equal-length}, choose
+$\alpha_{j+1}<\beta_{j+1}<\gamma_{j+1}$ in $E$ with $\eta_j<\alpha_{j+1}$,
+$\rho_2(\alpha_{j+1},\beta_{j+1})=\rho_2(\alpha_{j+1},\gamma_{j+1})$,
+and $\rho_2(\beta_{j+1},\gamma_{j+1})=d$.
+Put $\eta_{j+1}=\gamma_{j+1}$ and
+$r_j=\rho_2(\eta_j,\alpha_{j+1})+\rho_2(\alpha_{j+1},\gamma_{j+1})$.
+For $F\in\mathcal F$ and $(\eta_j,t)\in F$, apply Lemma~\ref{lem:transport}
+along $\eta_j,\alpha_{j+1},\gamma_{j+1}$ and along
+$\eta_j,\alpha_{j+1},\beta_{j+1},\gamma_{j+1}$. This gives
+$(\eta_{j+1},t-r_j)\in F$ and $(\eta_{j+1},t-r_j-d)\in F$,
+respectively, establishing (v) for $i=j$.
+
+Take $h_{j+1}=h_j-r_j-d$ and $k_{j+1}=k_j-r_j$.
+By (v), $(\eta_{j+1},h_{j+1})\in H$ and $(\eta_{j+1},k_{j+1})\in K$.
+We have $\eta_j<\eta_{j+1}$ and
+\[
+  h_{j+1}-k_{j+1}=h_j-k_j-d=(m-(j+1))d.
+\]
+At $i=m$ we have $(\eta_m,h_m)=(\eta_m,k_m)$, contradicting $H\cap K=\varnothing$.
+\end{proof}
+
+\begin{lemma}\label{lem:walk-subspace}
+There exists a closed subspace $Y$ of $X$ of size $\omega_2$ such that
+no two disjoint closed subsets of $Y$ both have size $\omega_2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:walk-finite-bound}, we may fix a pairwise disjoint
+family $\mathcal A$ of closed subsets of $X$ of size $\omega_2$ with the
+largest possible number of members. Since $X$ itself is closed and has
+size $\omega_2$, the family $\mathcal A$ is nonempty.
+Choose $Y\in\mathcal A$. If $Y$ had two disjoint closed subsets
+$H,K$ of size $\omega_2$, then $H$ and $K$ would also be closed in $X$. Replacing $Y$ in $\mathcal A$ by $H$ and $K$ would produce a larger family, a contradiction.
+\end{proof}
+
+For the remainder of this section, fix a subspace $Y$ as in
+Lemma~\ref{lem:walk-subspace}. By Proposition~\ref{prop:walk-space},
+$Y$ is a Hausdorff $P$-space with a clopen base. For each
+$\beta<\omega_2$, write $Y_{\leq\beta}=Y\cap X_{\leq\beta}$. This is
+clopen in $Y$ and has size at most $\omega_1$. It is Lindel\"of by
+Proposition~\ref{prop:walk-space}, since $Y$ is closed in $X$.
+
+\begin{lemma}\label{lem:walk-metric-constancy}
+Let $F$ be closed in $Y$, let $M$ be a nonempty metrizable space, and
+let $f:F\to M$ be continuous. Then there exists $\beta<\omega_2$ such that $f|_{(F\setminus Y_{\leq\beta})}$ is constant.
+\end{lemma}
+
+\begin{proof}
+If $|F|<\omega_2$, then $\pi_1[F]$ is bounded in $\omega_2$. Choose $\beta<\omega_2$ such that 
+$F\subseteq Y_{\leq\beta}$. Then $F\setminus Y_{\leq\beta}=\varnothing$, so the restriction is vacuously constant.
+
+Now suppose that $|F|=\omega_2$. Fix a metric $d$ inducing the topology of $M$. For each $t\in M$, the fiber
+\[
+  f^{-1}[\{t\}]=\bigcap_{n\geq 1} f^{-1}[B_d(t,1/n)]
+\]
+is open in $F$ because $F$ is a $P$-space since it is a subspace of a $P$-space. The fiber is also closed since $\{t\}$ is closed in $M$ and $f$ is continuous. In particular, every union of fibers is clopen in $F$ and hence closed in $Y$.
+
+Suppose towards a contradiction that every fiber has size less than $\omega_2$. By regularity, since $F$ has size $\omega_2$, there must be exactly $\omega_2$ nonempty fibers. Partition them into two families of size $\omega_2$. The union of each family is closed in $Y$ and has size $\omega_2$,
+since it contains at least one point from each of $\omega_2$ disjoint
+fibers. The two unions are disjoint, contrary to the choice of $Y$.
+
+We may fix $m\in M$ with $|f^{-1}[\{m\}]|=\omega_2$. The set
+$F\setminus f^{-1}[\{m\}]$ is closed in $Y$ and disjoint from this fiber. By the choice of $Y$, $F\setminus f^{-1}[\{m\}]$ has size less than $\omega_2$. Choose $\beta<\omega_2$ with $F\setminus f^{-1}[\{m\}]\subseteq Y_{\leq\beta}$. It follows that $f(x)=m$ for every $x\in F\setminus Y_{\leq\beta}$.
+\end{proof}
+
+\begin{proposition}\label{prop:walk-metric-extension}
+Every continuous map from a closed subspace of $Y$ to a nonempty
+metrizable space extends continuously over $Y$.
+\end{proposition}
+
+\begin{proof}
+Let $F$ be closed in $Y$, let $M$ be a nonempty metrizable space, and
+let $f:F\to M$ be continuous. By Lemma~\ref{lem:walk-metric-constancy},
+fix $\beta<\omega_2$ and $m\in M$ such that $f(x)=m$ for every
+$x\in F\setminus Y_{\leq\beta}$. Consider the following collection of open sets.
+\[\mathcal U = \{U \subseteq Y_{\leq\beta} : U \text{ is open and } |f[U \cap F]| \leq 1\}.\] 
+The collection $\mathcal U$ covers $Y_{\leq\beta}$. Indeed, each point outside $F$ lies
+in the open set $Y_{\leq\beta}\setminus F$. At a point
+$x\in F\cap Y_{\leq\beta}$, $f^{-1}[\{f(x)\}]$ is open in $F$, since
+$\{f(x)\}$ is a $G_\delta$ set in the metrizable space $M$ and its preimage
+under $f$ is a $G_\delta$ set in the $P$-space $F$. Thus
+$f^{-1}[\{f(x)\}]\cap Y_{\leq\beta}$ is the intersection of $F$ with an
+open set of $Y_{\leq\beta}$.
+
+Since $Y_{\leq\beta}$ is Lindel\"of and has a clopen base, choose a
+cover $\langle U_n:n<\tau\rangle$ of $Y_{\leq\beta}$ by clopen members of
+$\mathcal U$, with $\tau\leq\omega$. For each $n<\tau$, put
+\[
+  V_n=U_n\setminus\bigcup_{i<n}U_i.
+\]
+Each $V_n$ is clopen since $n$ is finite, and the nonempty sets $V_n$
+form a clopen partition $\mathcal P$ of $Y_{\leq\beta}$ refining $\mathcal U$.
+For each $P\in\mathcal P$ meeting $F$, let $m_P$ be the unique value of
+$f$ on $P\cap F$.
+
+Define $g:Y\to M$ by
+\[
+  g(x)=
+  \begin{cases}
+    m_P & \text{if } x\in P\text{ for some }P\in\mathcal P
+           \text{ with }P\cap F\ne\varnothing,\\
+    m & \text{otherwise}.
+  \end{cases}
+\]
+The sets in $\mathcal P$ and the complement of $Y_{\leq\beta}$ are
+clopen in $Y$. The map $g$ is constant on each of these pieces and
+hence is continuous. If $x\in F\cap Y_{\leq\beta}$, the piece $P$
+containing $x$ meets $F$ and $g(x)=m_P=f(x)$. If
+$x\in F\setminus Y_{\leq\beta}$, then $g(x)=m=f(x)$. Thus $g$ extends
+$f$.
+\end{proof}
+
+\begin{lemma}\label{lem:walk-unbounded-fibers}
+There exists a stationary set $S\subseteq E^{\omega_2}_{\omega_1}$
+such that $\{j\in\mathbb Z:(\eta,j)\in Y\}$ has no lower bound in
+$\mathbb Z$ for every $\eta\in S$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:transport} to the collection of closed sets $\{Y\}$ and let $\gamma$ and $E$ be as in its conclusion. Choose $(\xi_0,j_0)\in Y$ with $\xi_0\geq\gamma$. Let
+\[
+  S=E\cap\operatorname{acc}(E)\setminus(\xi_0+1),
+\]
+where $\operatorname{acc}(E)$ denotes the set of limit points of $E$
+in $\omega_2$. Since $E$ is unbounded, $\operatorname{acc}(E)$ is a
+club in $\omega_2$. Thus $S$ is stationary.
+
+Fix $\eta\in S$ and a positive integer $r$. Since $E\cap\eta$ is
+cofinal in $\eta$ and $\xi_0<\eta$, choose a sequence of ordinals
+$\xi_0<\xi_1<\cdots<\xi_r=\eta$ with $\xi_i\in E$ for $1\leq i\leq r$.
+For each $i<r$, set
+\[
+  j_{i+1}=j_i-\rho_2(\xi_i,\xi_{i+1}).
+\]
+Since $\gamma\leq\xi_i<\xi_{i+1}$ and $\xi_{i+1}\in E$ for all $i<r$,
+successive applications of Lemma~\ref{lem:transport} show that
+$(\xi_i,j_i)\in Y$ for every $i\leq r$. Also,
+$\rho_2(\xi_i,\xi_{i+1})\geq 1$ for each $i<r$, so
+\[
+  j_r=j_0-\sum_{i<r}\rho_2(\xi_i,\xi_{i+1})\leq j_0-r.
+\]
+For every negative integer $-n$, by taking $r=\max\{1,j_0 + n + 1\}$, we have that $(\xi_r,j_r)\in Y$ and $j_r\leq -n$. Thus $\{j\in\mathbb Z:(\eta,j)\in Y\}$ has no lower bound in $\mathbb Z$.
+\end{proof}
+
+\begin{proposition}\label{prop:walk-open-cover}
+The sets $W_n=\{(\xi,j)\in Y:j\geq -n\}$, for $n\in\omega$, form an
+increasing open cover of $Y$ with no point-finite open refinement.
+\end{proposition}
+
+\begin{proof}
+If $(\xi,j)\in W_n$, we have that $j\geq -n$. By definition~\ref{def:space-omega-2}, every element of a basic neighborhood of $(\xi,j)$
+has height at least $j$. Therefore the intersection of said neighborhood with $Y$ is contained in $W_n$. Thus $W_n$ is open in $Y$. 
+The sequence $\langle W_n:n\in\omega\rangle$
+is increasing and covers $Y$, since 
+$\mathbb{Z} = \bigcup_{n\in\omega}([-n,\infty)\cap\mathbb{Z})$.
+
+Fix a stationary set $S$ as in Lemma~\ref{lem:walk-unbounded-fibers}.
+For every $n\in\omega$ and $\eta\in S$, there is a point $(\eta,j)\in Y$
+with $j<-n$. Thus $\pi_1[Y\setminus W_n]$ contains $S$ and is unbounded
+in $\omega_2$. Now, $Y\setminus W_n$
+is a closed subset of $Y$ of size $\omega_2$.
+
+Suppose the cover has a point-finite open refinement. By
+Proposition~\ref{prop:closed-refinement}, there are closed subsets
+$P_n$ of $Y$ with $P_n\subseteq W_n$ for all $n\in\omega$ and
+$Y=\bigcup_{n\in\omega}P_n$. For each $n\in\omega$, $P_n$ is disjoint
+from the closed set $Y\setminus W_n$ of size $\omega_2$, so
+$|P_n|<\omega_2$ by the choice of $Y$. Therefore, by regularity,
+$\left|Y\right| = \left|\bigcup_{n\in\omega}P_n\right|<\omega_2$, contrary to
+$|Y|=\omega_2$.
+\end{proof}
+
+\begin{proposition}\label{prop:walk-nonnormal-square}
+The space $Y^2$ is not normal.
+\end{proposition}
+
+\begin{proof}
+Let $\Delta=\{(x,x):x\in Y\}$ and
+\[
+  R=\{(x,y)\in Y^2:\pi_1(x)=\pi_1(y)\text{ and }x\ne y\}.
+\]
+The diagonal $\Delta$ is closed since $Y$ is Hausdorff. To see that $R$
+is closed, fix $(x,y)\in Y^2\setminus R$. If $\pi_1(x)\ne \pi_1(y)$, suppose without loss of generality that $\pi_1(x)<\pi_1(y)$. Let
+$\beta=\pi_1(x)$. Then $Y_{\leq\beta}\times(Y\setminus Y_{\leq\beta})$
+is an open neighborhood of $(x,y)$ disjoint from $R$. In the remaining
+case we have $x=y$. Let $U$ be a basic open neighborhood of $x$ in $X$.
+By Definition~\ref{def:space-omega-2}, $U$ contains at most one point with
+each first coordinate. Thus $(U\cap Y)^2$ is an open neighborhood of
+$(x,x)$ in $Y^2$ disjoint from $R$.
+
+Suppose that $Y^2$ is normal. By Urysohn's lemma, there exists a
+continuous map $u:Y^2\to[0,1]$ with $u|_\Delta=0$ and $u|_R=1$.
+For each $x\in Y$, let $i_x:Y\rightarrow Y^2$ be the inclusion $i_x(z) = (x,z)$. The map $u\circ i_x: Y \to [0,1]$ is continuous.
+Apply Lemma~\ref{lem:walk-metric-constancy} to the map $u\circ i_x$ to obtain $\alpha_x<\omega_2$ and $m_x \in [0,1]$ such that $u(x,z)=m_x$ for every $z\in Y\setminus Y_{\leq\alpha_x}$. For each $\xi<\omega_2$, let
+\[
+  f(\xi)=\sup\{\alpha_x+1:x\in Y,\ \pi_1(x)=\xi\}.
+\]
+Since $\pi_1^{-1}[\{\xi\}] \subseteq \{\xi\}\times \mathbb Z$, it is countable and
+$f(\xi)<\omega_2$. Let
+\[
+  C_f=\{\delta<\omega_2:\delta\text{ is a limit ordinal and }
+  f[\delta]\subseteq\delta\}.
+\]
+The set $C_f$ is closed since a limit of ordinals closed under $f$
+is again closed under $f$. To see that it is unbounded, start
+above any given ordinal and choose a strictly increasing sequence
+$\langle\delta_n:n<\omega\rangle$ with
+$f[\delta_n]\subseteq\delta_{n+1}$ for each $n<\omega$. Each such
+choice is possible by regularity. The supremum of the sequence belongs
+to $C_f$ and is below $\omega_2$.
+
+Take $S$ as in Lemma~\ref{lem:walk-unbounded-fibers}. Since both
+$\operatorname{acc}(S)$ and $C_f$ are club, choose
+$\delta\in S\cap\operatorname{acc}(S)\cap C_f$. For each
+$\xi\in S\cap\delta$, choose $x_\xi=(\xi,j_\xi)\in Y$. The values
+$j_\xi-\rho_2(\xi,\delta)$ lie in $\mathbb Z$. Since
+$S\cap\delta$ is cofinal in $\delta$ and $\cf(\delta)=\omega_1$,
+we can fix $k\in\mathbb Z$ such that the set
+$A = \{\xi \in S \cap \delta : j_\xi - \rho_2(\xi,\delta) = k\}\subseteq S\cap\delta$ is cofinal in $\delta$. Thus
+\[
+  j_\xi=k+\rho_2(\xi,\delta)\qquad(\forall\xi\in A).
+\]
+Let $p=(\delta,k)$. For every basic neighborhood $G(\delta,k,\gamma)$
+of $p$, choose $\xi\in A$ with $\xi\geq\gamma$. Then
+$x_\xi=(\xi,k+\rho_2(\xi,\delta))\in G(\delta,k,\gamma)$. Thus $p$
+belongs to the closure in $X$ of $\{x_\xi:\xi\in A\}$, and hence
+$p\in Y$ since $Y$ is closed in $X$. Since $\delta\in S$, there exists $b < k$ such that
+$q=(\delta,b)\in Y$.
+
+For each $\xi\in A$, we have $\alpha_{x_\xi}<f(\xi)<\delta$ by the
+definition of $f$ and the choice of $\delta$. Thus $p,q\in
+Y\setminus Y_{\leq \alpha_{x_\xi}}$, so $u(x_\xi,p)=u(x_\xi,q)$. It follows
+that
+\[
+  H:=\{x\in Y:u(x,p)=u(x,q)\}\supseteq\{x_\xi:\xi\in A\}.
+\] Since $u$ is continuous, $H$ is closed in $Y$, so we have $p\in H$. But $(p,p)\in\Delta$ and $(p,q)\in R$,
+so $u(p,p)=0$ and $u(p,q)=1$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:walk-character}
+The space $Y$ has character $\aleph_1$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:topology}, if $(\delta,j)\in Y$ and
+$\cf(\delta)\ne\omega_1$, then $(\delta,j)$ is isolated. If
+$\cf(\delta)=\omega_1$, choose a cofinal sequence of length $\omega_1$
+in $\delta$. Taking $\gamma$ to be the successor of each term gives
+a local base of sets $Y\cap G(\delta,j,\gamma)$. Thus
+$\chi(Y)\leq\aleph_1$.
+
+By Proposition~\ref{prop:walk-open-cover}, $Y$ fails to be countably
+metacompact and hence has a non-isolated point. In the Hausdorff
+$P$-space $Y$, the intersection of a countable
+local base is an open singleton. The non-isolated point therefore has
+uncountable character, and $\chi(Y)=\aleph_1$.
+\end{proof}
+
+\begin{proposition}\label{prop:walk-borel}
+Every subset of $Y$ is Borel.
+\end{proposition}
+
+\begin{proof}
+For each $j\in\mathbb Z$, the set $V_j=\{(\xi,k)\in Y:k\geq j\}$ is open
+by Definition~\ref{def:space-omega-2}. Thus $L_j=V_j\setminus V_{j+1}$
+is Borel. Each basic neighborhood of $(\xi,j)\in L_j$ meets $L_j$ only
+at $(\xi,j)$, so $L_j$ is discrete. Every subset of $L_j$ is therefore
+the intersection of $L_j$ with an open subset of $Y$, and is Borel in
+$Y$. For every $A\subseteq Y$, the equality
+$A=\bigcup_{j\in\mathbb Z}(A\cap L_j)$ expresses $A$ as a countable
+union of Borel sets.
+Thus, $A$ is Borel in $Y$.
+\end{proof}
+
+Now we are ready to prove the main theorem of this section.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:walk-subspace}, $Y$ has cardinality $\aleph_2$ and any
+two closed subsets of $Y$ of that cardinality intersect. By
+Proposition~\ref{prop:walk-space}, $Y$ is a Hausdorff $P$-space.
+Each basic neighborhood of $(\beta,j)$ in $Y$ is closed in the Lindel\"of
+subspace $X_{\leq\beta}\cap Y$ of $Y$, so $Y$ is locally Lindel\"of.
+By Proposition~\ref{prop:walk-character}, $\chi(Y)=\aleph_1$.
+By Proposition~\ref{prop:walk-metric-extension}, every continuous map from a
+closed subspace of $Y$ into a nonempty metrizable space extends over $Y$.
+By Proposition~\ref{prop:chang}, $Y$ is collectionwise ultranormal.
+By Proposition~\ref{prop:walk-open-cover}, $Y$ is not countably
+metacompact, as witnessed by an increasing countable open cover with
+no point-finite open refinement.
+Finally, by
+Proposition~\ref{prop:walk-nonnormal-square}, $Y^2$ is not
+normal.
+\end{proof}
+
+As a corollary of the construction, we answer a question from Fremlin \cite[Problem FG]{FremlinProblems}.
+
+\begin{corollary}\label{cor:walk-baire-extension}
+The space $Y$ from Theorem~\ref{thm:main} admits a
+Baire probability measure with no Borel extension.
+\end{corollary}
+
+\begin{proof}
+Since $Y$ is a $P$-space, its zero sets are exactly its clopen sets, and the
+clopen sets form the Baire $\sigma$-algebra. Since
+$Y\subseteq\omega_2\times\mathbb Z$ and $\omega_2$ is regular, a subset
+$A\subseteq Y$ has cardinality $\aleph_2$ if and only if $\pi_1[A]$ is
+unbounded in $\omega_2$. For each clopen $A\subseteq Y$, set
+\[
+  \mu(A)=\begin{cases}
+    1, & \text{if } \pi_1[A] \text{ is unbounded in } \omega_2,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+Let $(A_n)_{n<\omega}$ be a pairwise disjoint sequence of clopen subsets of
+$Y$. By Lemma~\ref{lem:walk-subspace}, $|\{n<\omega:\mu(A_n)=1\}|\leq 1$.
+Since $\operatorname{cf}(\omega_2)>\omega$ and
+$\pi_1[\bigcup_{n<\omega}A_n]=\bigcup_{n<\omega}\pi_1[A_n]$, we have
+\[
+  \mu\Bigl(\bigcup_{n<\omega}A_n\Bigr)
+  =\sup_{n<\omega}\mu(A_n)
+  =\sum_{n<\omega}\mu(A_n).
+\]
+Also, $\mu(Y)=1$ since $|Y|=\aleph_2$.
+
+Suppose that $\bar\mu$ is a Borel extension of $\mu$. By
+Proposition~\ref{prop:walk-borel}, $\bar\mu$ is defined on $\mathcal P(Y)$.
+The measure $\bar\mu$ vanishes on singletons since each $(\beta,j)\in Y$ belongs to the
+clopen null set $Y_{\leq\beta}$.
+However, the least
+cardinal carrying a countably additive probability measure on its power
+set that vanishes on singletons is weakly inaccessible
+\cite[Corollaries~10.7 and~10.15]{Jech}. This contradicts $|Y|=\aleph_2$.
+\end{proof}

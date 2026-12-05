@@ -1,0 +1,362 @@
+\section{Dowker spaces under the trace guessing hypothesis}\label{sec:topology}
+Fix a witness $(S,\vec A)$ to $\mathsf{TG}$.
+With the notation of Section~\ref{sec:hypothesis}, we construct the Dowker space
+of Theorem~\ref{thm:hfd-dowker}.
+
+If $(a, b)$ is an ordered pair, we write $\pi_1(a, b) = a$ and $\pi_2(a, b) = b$ for the first and second projections, respectively.
+
+\begin{definition}\label{def:topology}
+Let $X=\omega_1\times\omega$. For each $y\in X$ of the form $(\delta,n+1)$ for some
+$\delta\in S$ and $n\in\omega$, let
+\[
+  D_y=A_\delta\times\{n\}\qquad \text{and}\qquad
+  \N_y=\{E\subseteq D_y:\pi_1[E]\in\J_\delta\}.
+\]
+For all other $y\in X$, let $D_y=\varnothing$ and
+$\N_y=\{\varnothing\}$. Declare $U\subseteq X$ to be open if and only if
+\[
+  \forall y \in U\,(D_y\setminus U\in\N_y).
+\]
+\end{definition}
+We must check that this definition gives a topology on $X$.
+
+\begin{lemma}\label{lem:closed}
+The open sets in Definition~\ref{def:topology} define a $T_1$ topology on $X$. In this
+topology, $H\subseteq X$ is closed if and only if
+\[
+  D_y\cap H\in\N_y\qquad\text{for every }y\in X\setminus H.
+\]
+\end{lemma}
+
+\begin{proof}
+Each $\N_y$ is closed under subsets and finite unions and contains
+the finite subsets of $D_y$.
+\begin{itemize}
+  \item The empty set is trivially open and $X$ is open since
+    $D_y\setminus X=\varnothing\in\N_y$ for every $y\in X$.
+  \item If $\mathcal U$ is a collection of open sets and
+    $y\in\bigcup\mathcal U$, choose $U\in\mathcal U$ with $y\in U$.
+    Then $D_y\setminus\bigcup\mathcal U\subseteq D_y\setminus U\in\N_y$, so $\bigcup\mathcal U$ is open.
+  \item If $U,V$ are open and $y\in U\cap V$, then
+    \[
+      D_y\setminus(U\cap V)=(D_y\setminus U)\cup(D_y\setminus V)
+      \in\N_y.
+    \]
+    Thus $U\cap V$ is open.
+\end{itemize}
+
+For any $x\in X$, the set
+$X\setminus\{x\}$ is open by Definition~\ref{def:topology} since for every $y\in X\setminus\{x\}$, $D_y\setminus(X\setminus\{x\})=D_y\cap\{x\}\in\N_y$. Thus the topology is $T_1$.
+
+A set $H\subseteq X$ is closed if and only if $X\setminus H$ is open.
+By Definition~\ref{def:topology}, this holds if and only if
+$D_y\setminus(X\setminus H)=D_y\cap H\in\N_y$ for every $y\in X\setminus H$.
+\end{proof}
+
+Recall that a \emph{retraction}
+of a topological space $Y$ onto a subspace $A$ is a continuous map $r:Y\to A$ such that $r(a)=a$ for
+every $a\in A$. If such a map exists, then $A$ is a \emph{retract} of $Y$.
+
+\begin{lemma}\label{lem:local-retraction}
+Let $\beta<\omega_1$ and write $X_{\leq\beta}=(\beta+1)\times\omega$. Then the
+following hold.
+\begin{enumerate}[label=(\roman*)]
+  \item $X_{\leq\beta}$ is clopen in $X$.
+  \item Every nonempty closed subset of $X_{\leq\beta}$ is a retract of $X_{\leq\beta}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(i)} If $y\in X_{\leq\beta}$, then $D_y\subseteq X_{\leq\beta}$, so $D_y\setminus X_{\leq\beta}=\varnothing\in\N_y$. Thus $X_{\leq\beta}$ is open.
+
+To see it is closed, fix $y\in X\setminus X_{\leq\beta}$.
+Assume first that $y=(\delta,n+1)$ with $\delta\in S$ and $n\in \omega$. Then $\pi_1[D_y\cap X_{\leq\beta}]\subseteq\beta+1$ and is therefore
+bounded in $\delta$. If $y\notin X_{\leq\beta}$ is some other point, then $D_y\cap X_{\leq\beta}=\varnothing$. Thus, by Lemma~\ref{lem:closed}, $X_{\leq\beta}$ is closed.
+
+\textbf{(ii)} By Lemma~\ref{lem:disjoint-traces}, there exists a family
+$\langle T_\delta:\delta\in S\cap(\beta+1)\rangle$ of pairwise disjoint sets such that for every $\delta\in S\cap(\beta+1)$, $T_\delta\subseteq A_\delta$ and $A_\delta\setminus T_\delta\in\J_\delta$.
+For each $y\in X_{\leq\beta}$, define
+\[
+  R_y=\begin{cases}
+    T_\delta\times\{n\}, & \text{if } y=(\delta,n+1) \text{ for some } \delta\in S \text{ and } n\in \omega,\\
+    \varnothing, & \text{otherwise}.
+  \end{cases}
+\]
+Then $R_y\subseteq D_y$
+and $D_y\setminus R_y\in\N_y$ for every $y\in X_{\leq\beta}$. Also, the sets $R_y$ are
+pairwise disjoint.
+
+Fix a nonempty closed subset $A$ of $X_{\leq\beta}$ and a point $a_0\in A$.
+Fix an element $\halt\notin X$ and define
+$p:X_{\leq\beta}\cup\{\halt\}\to X_{\leq\beta}\cup\{\halt\}$
+by
+\[
+  p(x)=\begin{cases}
+    y, & \text{if } x\in R_y \text{ for some } y\in X_{\leq\beta},\\
+    \halt, & \text{otherwise}.
+  \end{cases}
+\]
+For each $x\in X_{\leq\beta}$, let
+$\sigma_x=\langle p^n(x):n\in\omega\rangle$, where $p^0(x)=x$ and $p^{n+1}(x)=p(p^n(x))$ for each $n\in\omega$.
+Define $r:X_{\leq\beta}\to A$ by
+\[
+  r(x)=\begin{cases}
+    \text{the first term of } \sigma_x \text{ in } A,
+      & \text{if } \sigma_x \text{ has a term in } A,\\
+    a_0, & \text{otherwise}.
+  \end{cases}
+\]
+Then $r(x)=x$ for every $x\in A$.
+Moreover, if $x\in R_y\setminus A$, then $p(x)=y$, so $\sigma_x$
+starts with $x$ and continues with $\sigma_y$. Hence $r(x)=r(y)$.
+
+To see that $r$ is continuous, let $H$ be closed in $A$, hence closed in $X$.
+Fix $y\in X_{\leq\beta}\setminus r^{-1}[H]$. We have
+\[
+  D_y\cap r^{-1}[H]\subseteq (D_y\setminus R_y)\cup(D_y\cap H).
+\]
+Indeed, let $x\in D_y\cap r^{-1}[H]$ with $x\notin D_y\setminus R_y$.
+Then $x\in R_y$. If $x\notin A$, then $r(x)=r(y)\notin H$ by the choice of $y$,
+contradicting $x\in r^{-1}[H]$. Hence $x\in A$, so $x=r(x)\in H$ and
+$x\in D_y\cap H$.
+
+The first set on the right belongs to $\N_y$ by the choice of $R_y$.
+The second belongs to $\N_y$ by Lemma~\ref{lem:closed}, since $r$ fixes $H$
+and thus $y\notin H$. Therefore $D_y\cap r^{-1}[H]\in\N_y$.
+For $y\notin X_{\leq\beta}$, we also have $D_y\cap r^{-1}[H]\in\N_y$, since
+$r^{-1}[H]\subseteq X_{\leq\beta}$ and $X_{\leq\beta}$ is closed.
+Lemma~\ref{lem:closed} now shows that $r^{-1}[H]$ is closed in $X$ and hence
+in $X_{\leq\beta}$.
+\end{proof}
+
+For each $H\subseteq X$ and $n\in\omega$, we define
+\[
+  H(n)=\{\xi<\omega_1:(\xi,n)\in H\}.
+\]
+
+\begin{lemma}\label{lem:propagation}
+Assume that $H$ is closed in $X$ and that $|H(n)|=\omega_1$.
+Then there exists a
+club $C\subseteq\omega_1$ such that $S\cap C\subseteq H(n+1)$.
+In particular, $|H(n+1)|=\omega_1$.
+\end{lemma}
+
+\begin{proof}
+By Definition~\ref{def:abstract-hypothesis}(\ref{item:club-guessing}), fix a club $C\subseteq\omega_1$ such that
+$A_\delta\cap H(n)\notin\J_\delta$ for every $\delta\in S\cap C$.
+We claim that $S\cap C\subseteq H(n+1)$.
+
+Indeed, fix $\delta \in S\cap C$ and put $y=(\delta,n+1)$.
+Then $\pi_1[D_y\cap H]=A_\delta\cap H(n)\notin \J_\delta$, so
+$D_y\cap H\notin\N_y$. By Lemma~\ref{lem:closed}, $y\in H$, so $\delta\in H(n+1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:disjoint-closed-sets}
+No two disjoint closed subsets of $X$ have size $\omega_1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $H$ and $K$ are disjoint closed subsets of $X$, both of size $\omega_1$.
+Since $\omega_1$ is regular and uncountable, there exist $n_H,n_K<\omega$
+such that $|H(n_H)|=|K(n_K)|=\omega_1$.
+Without loss of generality, we may assume that $n_H\leq n_K$.
+Then $n_K-n_H$ applications of Lemma~\ref{lem:propagation} show that $|H(n_K)|=\omega_1$, so there exists
+$n\in\omega$ with $|H(n)|=|K(n)|=\omega_1$. A further application to each
+set yields clubs $C_H,C_K\subseteq\omega_1$ such that
+\[
+  S\cap C_H\cap C_K\subseteq H(n+1)\cap K(n+1).
+\]
+Since $S$ is stationary, this intersection is nonempty, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:metric-constancy}
+Let $F$ be closed in $X$, let $M$ be a nonempty metrizable space,
+and let $f:F\to M$ be continuous. Then there exists a countable set $E\subseteq F$ such that $f|(F\setminus E)$ is constant.
+\end{lemma}
+
+\begin{proof}
+If $|F|<\omega_1$, take $E=F$ and any $m\in M$. Suppose that $|F|=\omega_1$.
+Without loss of generality, we may assume that $f[F]=M$.
+By Bing's metrization theorem
+\cite[Theorem~4.4.8]{Engelking}, fix a base
+$\mathcal B=\bigcup_{n\in\omega}\mathcal B_n$ for $M$, where each
+$\mathcal B_n$ is a discrete collection of nonempty open sets.
+
+For every $n \in \omega$, $|\mathcal B_n|\leq \omega$.
+Otherwise, assume for some $n \in \omega$ that $|\mathcal B_n|\geq\omega_1$.
+For each $U \in \mathcal B_n$, let $x_U\in U$.
+Let $Z=\{x_U:U\in\mathcal B_n\}$.
+Since $\mathcal B_n$ is a discrete collection, $Z$ is a closed discrete subset of $M$ of size
+$\omega_1$. Partition it into two sets of size $\omega_1$, $Z_1$ and $Z_2$. Then $f^{-1}[Z_1]$ and $f^{-1}[Z_2]$ are disjoint closed subsets of $F$ of cardinality $\omega_1$. This contradicts Lemma~\ref{lem:disjoint-closed-sets}.
+
+As $\mathcal B=\bigcup_{n\in\omega}\mathcal B_n$, it follows that $|\mathcal B|\leq \omega$.
+Let
+\[
+  E=\bigcup\{f^{-1}[U]:U\in\mathcal B,\ |f^{-1}[U]|<\omega_1\}.
+\]
+Since a union of countably many countable sets is countable, $|E|\leq \omega$.
+We claim that $f|(F\setminus E)$ is constant. If $f[F\setminus E]$ contains distinct
+points $u_0$ and $u_1$, choose $U_0,U_1\in\mathcal B$ containing $u_0$
+and $u_1$, respectively, with disjoint closures in $M$. For each
+$i\in\{0,1\}$, choose $x_i\in F\setminus E$ such that $f(x_i)=u_i$.
+If $|f^{-1}[U_i]|<\omega_1$, then $f^{-1}[U_i]\subseteq E$ by the
+definition of $E$, contrary to $x_i\in f^{-1}[U_i]\setminus E$.
+Since $|F|=\omega_1$, we have $|f^{-1}[U_i]|=\omega_1$ for each
+$i<2$. Thus the
+preimages of their closures are disjoint closed subsets of $X$ of
+size $\omega_1$, again contradicting Lemma~\ref{lem:disjoint-closed-sets}.
+\end{proof}
+
+\begin{proposition}\label{prop:metric-extension}
+Every continuous map from a closed subspace of $X$ to a nonempty
+metrizable space extends continuously over $X$.
+\end{proposition}
+
+\begin{proof}
+Let $F$ be closed in $X$, let $M$ be a nonempty metrizable space,
+and let $f:F\to M$ be continuous. If $F=\varnothing$, any constant
+map from $X$ to $M$ extends $f$. Assume that $F\ne\varnothing$.
+
+By Lemma~\ref{lem:metric-constancy}, fix a countable set $E\subseteq F$ and $m\in M$ such that $f|(F\setminus E)$ is constant with some value $m$.
+Since $\omega_1$ is regular, fix $\beta<\omega_1$ such that $E\subseteq X_{\leq\beta}$ and $F\cap X_{\leq\beta}\ne\varnothing$. Apply Lemma~\ref{lem:local-retraction}
+to obtain a retraction $r:X_{\leq\beta}\to F\cap X_{\leq\beta}$. Define $g:X\to M$
+by setting $g(x)=f(r(x))$ for $x\in X_{\leq\beta}$ and $g(x)=m$ for
+$x\notin X_{\leq\beta}$. The two pieces of the domain are clopen, so $g$ is
+continuous.
+
+It remains to see that $g$ extends $f$.
+Let $x \in F$ be arbitrary.
+If $x\in F\cap X_{\leq\beta}$, then $g(x)=f(r(x))=f(x)$ since $r$ is a retraction. If $x\in F\setminus X_{\leq\beta}$, then $x\notin E$ and $g(x)=m=f(x)$.
+\end{proof}
+
+A version of the proposition below was announced in \cite{Chang}.
+The authors did not have access to the proof, so we include a proof here for the sake of completeness.
+\begin{proposition}[{\cite{Chang}}]\label{prop:chang}
+Let $X$ be a $T_1$ topological space such that
+every continuous map from a closed subspace of $X$ to a nonempty metric space extends continuously over $X$.
+
+Then $X$ is Hausdorff and collectionwise ultranormal. More precisely,
+for every nonempty discrete family $\langle F_i:i\in I\rangle$ of nonempty
+closed subsets of $X$, there exists a clopen partition $\langle U_i:i\in I\rangle$
+of $X$ with $F_i\subseteq U_i$ for each $i\in I$.
+\end{proposition}
+
+\begin{proof}
+Let $\langle F_i:i\in I\rangle$ be a nonempty discrete family
+of nonempty closed subsets of $X$. Since this family is discrete, the union
+$F=\bigcup_{i\in I}F_i$ is closed, and each $F_i$ is open in $F$.
+Endow $I$ with the discrete metric and define $f:F\to I$ by $f(x)=i$
+for $x\in F_i$. This map is continuous and extends to a continuous
+$g:X\to I$ by hypothesis. The fibers of $g$
+form a clopen partition of $X$, with $F_i\subseteq g^{-1}[\{i\}]$ for each
+$i\in I$.
+
+It remains to see that $X$ is Hausdorff.
+Let $x,y\in X$ be distinct points. The map $f:\{x,y\}\to \{x, y\}$ defined by $f(x)=x$ and $f(y)=y$ is continuous, so it extends to a continuous map $g:X\to \{x,y\}$. Then $g^{-1}[\{x\}]$ and $g^{-1}[\{y\}]$ are disjoint clopen sets containing $x$ and $y$, respectively.
+\end{proof}
+
+Now we aim to prove the space is not countably metacompact.
+
+As in \cite[Corollary~3.9]{RinotShalev}, the complements of the unions of
+the first $n+1$ levels, for $n\in\omega$, form a decreasing sequence of
+closed sets of size $\omega_1$.
+
+\begin{proposition}[{\cite[Proposition~3.1]{GaoQuWang}}]\label{prop:closed-refinement}
+An increasing countable open cover $\langle U_n:n\in\omega\rangle$ of a
+space $Y$ has a point-finite open refinement if and only if there exists
+an increasing sequence $\langle F_n:n\in\omega\rangle$ of closed subsets
+of $Y$ with $F_n\subseteq U_n$ for all $n\in\omega$ and
+$Y=\bigcup_{n\in\omega}F_n$.
+\end{proposition}
+
+\begin{proposition}\label{prop:open-cover}
+The sets $W_n=\omega_1\times(n+1)$, for $n\in\omega$, form an
+increasing open cover of $X$ with no point-finite open refinement.
+Thus, $X$ is not countably metacompact.
+\end{proposition}
+
+\begin{proof}
+For every $y\in W_n$ we have $D_y\subseteq W_n$, so $W_n$ is
+open by Definition~\ref{def:topology}. The sequence
+$\langle W_n\rangle_{n\in\omega}$ is increasing and covers $X$.
+If this cover had a point-finite open refinement, by
+Proposition~\ref{prop:closed-refinement} we would have closed sets
+$P_n\subseteq W_n$ such that $X=\bigcup_{n\in\omega}P_n$.
+By Lemma~\ref{lem:disjoint-closed-sets}, no two disjoint
+closed sets have size $\omega_1$. Since $X\setminus W_n$ is closed and
+contains the whole level $\omega_1\times\{n+1\}$, it follows that
+$|P_n|<\omega_1$ for every $n\in\omega$. By the regularity of $\omega_1$,
+$\left|\bigcup_{n\in\omega}P_n\right|<\omega_1$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:nonnormal-square}
+The space $X^2$ is not normal.
+\end{proposition}
+
+\begin{proof}
+Define $s:X\to X$ by $s(\alpha,n)=(\alpha,n+1)$. We claim that $s$ is continuous.
+For that purpose, let $U$ be open in $X$ and fix $y\in s^{-1}[U]$.
+
+If $y=(\delta,n+1)$ for some $\delta\in S$ and $n\in\omega$, then $s$ maps
+$D_y$ onto $D_{s(y)}$ and preserves the first coordinate. Hence
+\[
+  \pi_1[D_y\setminus s^{-1}[U]]
+  =\pi_1[D_{s(y)}\setminus U]\in\J_\delta.
+\]
+In the remaining cases $D_y=\varnothing$. Thus
+$D_y\setminus s^{-1}[U]\in\N_y$ for every $y\in s^{-1}[U]$, so
+$s^{-1}[U]$ is open by Definition~\ref{def:topology}.
+
+By Propositions~\ref{prop:metric-extension} and~\ref{prop:chang}, $X$ is
+Hausdorff. Therefore the diagonal $\Delta=\{(x,x):x\in X\}$ and the graph
+$\Gamma_s=\{(x,s(x)):x\in X\}$ are disjoint closed sets in $X^2$.
+
+Suppose that $X^2$ is
+normal. By Urysohn's lemma, there exists a continuous map
+$f:X^2\to[0,1]$ with $f|_\Delta=0$ and $f|_{\Gamma_s}=1$.
+
+For each $\xi<\omega_1$, define the continuous map $f_\xi:X\to[0,1]$ by
+$f_\xi(z)=f((\xi,0),z)$. By Lemma~\ref{lem:metric-constancy}, choose a countable set
+$E_\xi\subseteq X$ such that $f_\xi$ is constant on
+$X\setminus E_\xi$. Since $\omega_1$ is regular, $\pi_1[E_\xi]$ is bounded
+in $\omega_1$. Choose $b(\xi)<\omega_1$ with $\pi_1[E_\xi]\subseteq b(\xi)$.
+Then $f_\xi$ is constant on $[b(\xi),\omega_1)\times\omega$.
+Let
+\[
+  C_b=\{\delta<\omega_1:\delta\text{ is a limit ordinal and }
+  b[\delta]\subseteq\delta\}.
+\]
+Then $C_b$ is a club in $\omega_1$. Applying
+Definition~\ref{def:abstract-hypothesis}(\ref{item:club-guessing}) to
+$B=\omega_1$, fix a club $C$ such that $A_\delta\notin\J_\delta$ for
+every $\delta\in S\cap C$.
+
+Fix $\delta\in S\cap C\cap C_b$ and put $p=(\delta,1)$ and
+$q=s(p)=(\delta,2)$. For every $\xi<\delta$, both $p$ and $q$ belong to
+$[b(\xi),\omega_1)\times\omega$, so $f((\xi,0),p)=f((\xi,0),q)$.
+Thus the closed set
+\[
+  H=\{x\in X:f(x,p)=f(x,q)\}
+\]
+contains $D_p=A_\delta\times\{0\}$. Since $A_\delta\notin\J_\delta$,
+we have $D_p\cap H\notin\N_p$, so $p\in H$ by Lemma~\ref{lem:closed}.
+But $(p,p)\in\Delta$ and $(p,q)\in\Gamma_s$, so
+$f(p,p)=0$ and $f(p,q)=1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hfd-dowker}]
+Assume the existence of an $\mathrm{HFD}_w$ matrix on $\omega_1\times\omega_1$.
+By Proposition~\ref{prop:hfd-guessing}, fix a witness $(S,\vec A)$
+to $\mathsf{TG}$, and let $X$ be the space given by Definition~\ref{def:topology}.
+
+By Proposition~\ref{prop:metric-extension}, every continuous map from a
+closed subspace of $X$ to a nonempty metrizable space extends continuously
+over $X$. Thus $X$ is Hausdorff and collectionwise ultranormal by
+Proposition~\ref{prop:chang}.
+By Proposition~\ref{prop:open-cover}, $\langle W_n:n\in\omega\rangle$ is a
+countable open cover of $X$ with no point-finite open refinement.
+This cover witnesses the failure of countable paracompactness, so $X$ is a
+Dowker space.
+By Proposition~\ref{prop:nonnormal-square}, $X^2$ is not normal.
+As $X=\omega_1\times\omega$, we have $|X|=\omega_1$.
+\end{proof}

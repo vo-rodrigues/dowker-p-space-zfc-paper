@@ -1,0 +1,34 @@
+# LaTeX and bibliography output
+/build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.pdf
+*.run.xml
+*.synctex
+*.synctex.gz
+*.synctex.gz(busy)
+*.toc
+*.xdv
+
+# Temporary files and editor backups
+*.bak
+*.swp
+*.swo
+*.tmp
+*~
+.#*
+\#*\#
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

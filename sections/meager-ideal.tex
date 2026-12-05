@@ -1,0 +1,611 @@
+\section{Additivity of the meager ideal}\label{sec:meager-ideal}
+
+Let $\M$ be the ideal of meager subsets of $\mathbb R$ and let $\add(\M)$
+be the least size of a subfamily of $\M$ with nonmeager union. The same
+cardinal is obtained from any nonempty Polish space without isolated
+points \cite[Theorem~3.15]{CichonKharazishviliWeglorz1995}.
+
+\subsection{Preliminaries}\label{subsec:oscillation-preliminaries}
+
+
+In this subsection, we review Moore's lower trace function, the related oscillation theory, and some of its basic properties.
+
+We fix, once and for all, a $C$-sequence, that is, a sequence $\langle C_\beta:\beta<\omega_1\rangle$ such that:
+\begin{itemize}
+  \item $C_0=\emptyset$;
+  \item $C_{\beta+1}=\{0, \beta\}$ for every $\beta<\omega_1$; and
+  \item $0\in C_\beta\subseteq\beta$ is unbounded in $\beta$ and has order type $\omega$ for every limit $\beta<\omega_1$.
+\end{itemize}
+Thus for all countable ordinals $\gamma$ and $\beta$ with $\gamma<\beta$, the intersection
+$C_\beta\cap\gamma$ is finite.
+
+Now we define Moore's lower trace function.
+\begin{definition}[Lower trace {\cite[Definition~2.3]{Moore}}]
+For $\xi\leq\alpha<\omega_1$, the lower trace $L(\xi,\alpha)$ is
+a finite subset of $\xi$ defined by recursion on $\alpha$.
+
+\begin{itemize}
+  \item If $\xi=0$ or $\xi=\alpha$, then $L(\xi,\alpha)=\emptyset$.
+  \item If $0<\xi<\alpha$,
+  \[
+    L(\xi,\alpha)=\bigl(L(\xi,\min(C_\alpha\setminus\xi))\cup\{\max(C_\alpha\cap\xi)\}\bigr)\setminus \max(C_\alpha\cap\xi).
+  \]
+\end{itemize}
+\end{definition}
+
+For a set $F$ of ordinals and an ordinal $\delta$, we write $F<\delta$
+if $\xi<\delta$ for every $\xi\in F$.
+
+\begin{lemma}[{\cite[Facts~1 and~2]{Moore}}]\label{lem:lower-traces}
+The lower trace satisfies the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item\label{item:trace-finite}
+For $0<\xi<\alpha<\omega_1$, the lower trace $L(\xi,\alpha)$ is nonempty
+and finite.
+\item\label{item:trace-concat}
+If $0<\xi<\gamma\leq\alpha<\omega_1$ and
+$L(\gamma,\alpha)<\min L(\xi,\gamma)$, then
+\[
+L(\xi,\alpha)=L(\xi,\gamma)\cup L(\gamma,\alpha).
+\]
+\item\label{item:trace-limit}
+If $\alpha<\omega_1$ is a limit ordinal, then for every
+$\delta<\alpha$ there exists $\eta<\alpha$ such that
+$\delta<\min L(\xi,\alpha)$ whenever $\eta<\xi<\alpha$.
+\end{enumerate}
+\end{lemma}
+
+As noted in Remark~2.4 of \cite{Moore}, if $\gamma<\alpha<\omega_1$
+and $\gamma$ is a limit ordinal, the hypothesis of
+\ref{item:trace-concat} holds for all $\xi$ sufficiently close to
+$\gamma$ from below. Choose $\delta<\gamma$ with $L(\gamma,\alpha)<\delta$
+and apply \ref{item:trace-limit} at $\gamma$ with this $\delta$.
+
+Moore establishes the following result in the proof of Proposition~7.13 of \cite{Moore}.
+We provide a standalone proof for the convenience of the reader.
+
+\begin{lemma}\label{lem:countable-trace-restrictions}
+For each $\gamma<\omega_1$ the set
+$\{L(\cdot,\alpha)\restr\gamma:\gamma\leq\alpha<\omega_1\}$ is countable.
+\end{lemma}
+
+\begin{proof}
+For each $\gamma<\omega_1$, write $\mathcal L_\gamma=\{L(\cdot,\alpha)\restr\gamma:\gamma\leq\alpha<\omega_1\}$.
+We show by induction on $\gamma$ that $\mathcal L_\gamma$ is countable.
+
+For $\gamma=0$, we have $\mathcal L_0=\{\emptyset\}$, which is countable.
+
+Suppose $\gamma=\delta+1$ and $\mathcal L_\delta$ is countable.
+Notice that
+\begin{align*}
+\mathcal L_{\delta+1}
+  &= \bigl\{L(\cdot,\alpha)\restr(\delta+1) :
+       \delta+1\leq\alpha<\omega_1\bigr\}\\
+  &= \Bigl\{\bigl(L(\cdot,\alpha)\restr\delta\bigr)
+       \cup \bigl\{(\delta,L(\delta,\alpha))\bigr\} :
+       \delta+1\leq\alpha<\omega_1\Bigr\}\\
+  &\subseteq \bigl\{s^\frown(F) :
+       s\in\mathcal L_\delta,\ F\in[\delta]^{<\omega}\bigr\},
+\end{align*}
+and the latter is countable, so $\mathcal L_{\delta+1}$ is countable.
+
+Now let $\gamma$ be a limit ordinal and assume that $\mathcal L_\delta$
+is countable for each $\delta<\gamma$. For each $\alpha$ with
+$\gamma\leq\alpha<\omega_1$, put $F_\alpha=L(\gamma,\alpha)$ and choose
+$\theta_\alpha<\gamma$ with $F_\alpha<\theta_\alpha$.
+By Lemma~\ref{lem:lower-traces}\ref{item:trace-limit}, choose $\eta_\alpha<\gamma$
+such that $\theta_\alpha<\min L(\xi,\gamma)$ whenever $\eta_\alpha<\xi<\gamma$.
+Lemma~\ref{lem:lower-traces}\ref{item:trace-concat} then gives
+\[
+L(\xi,\alpha)=L(\xi,\gamma)\cup F_\alpha
+\qquad(\eta_\alpha<\xi<\gamma).
+\]
+Put $s_\alpha=L(\cdot,\alpha)\restr(\eta_\alpha+1)$. Then
+\begin{align*}
+\mathcal L_\gamma
+  &= \bigl\{L(\cdot,\alpha)\restr\gamma : \gamma\leq\alpha<\omega_1\bigr\}\\
+  &= \Bigl\{s_\alpha\cup\bigl(L(\xi,\gamma)\cup F_\alpha\bigr)_{\eta_\alpha<\xi<\gamma} :
+       \gamma\leq\alpha<\omega_1\Bigr\}\\
+  &\subseteq \bigcup_{\eta<\gamma}
+       \Bigl\{s\cup\bigl(L(\xi,\gamma)\cup F\bigr)_{\eta<\xi<\gamma} :
+       s\in\mathcal L_{\eta+1},\ F\in[\gamma]^{<\omega}\Bigr\}.
+\end{align*}
+For each $\eta<\gamma$, we have $\eta+1<\gamma$, so $\mathcal L_{\eta+1}$ is
+countable by induction. Since $[\gamma]^{<\omega}$ is countable, the right-hand
+side is a countable union of countable sets. Hence $\mathcal L_\gamma$ is countable.
+\end{proof}
+
+\begin{definition}[Maximal weight {\cite[Definition~2.6]{Moore}}]
+For $\xi\leq\alpha<\omega_1$, the maximal weight $\varrho_1(\xi,\alpha)$
+is a natural number defined by recursion on $\alpha$.
+\begin{itemize}
+  \item If $\xi=\alpha$, then $\varrho_1(\xi,\alpha)=0$.
+  \item If $\xi<\alpha$, set
+  \[
+    \varrho_1(\xi,\alpha)=
+    \max\bigl(|C_\alpha\cap\xi|,\varrho_1(\xi,\min(C_\alpha\setminus\xi))\bigr).
+  \]
+\end{itemize}
+For each $\alpha<\omega_1$, define $e_\alpha:\alpha\to\omega$ by
+$e_\alpha(\xi)=\varrho_1(\xi,\alpha)$ for $\xi<\alpha$.
+\end{definition}
+
+\begin{lemma}[{\cite[Fact~3]{Moore}}]\label{lem:coherent-weights}
+For every $\alpha<\omega_1$, the function $e_\alpha$ is finite-to-one, and the sequence $\langle e_\alpha:\alpha<\omega_1\rangle$ is coherent, meaning
+that for every $\alpha\leq\beta<\omega_1$,
+\[
+  \{\xi<\alpha:e_\alpha(\xi)\neq e_\beta(\xi)\}
+  \text{ is finite}.
+\]
+\end{lemma}
+
+\begin{definition}[Oscillation {\cite[Definitions~4.1 and~4.2]{Moore}}]
+For $\xi<\alpha<\omega_1$, the integer $\osc(\xi,\alpha)$ counts
+consecutive pairs $\eta<\theta$ in $L(\xi,\alpha)$ such that
+$e_\xi(\eta)\leq e_\alpha(\eta)$ and $e_\xi(\theta)>e_\alpha(\theta)$.
+
+More precisely, let $F=L(\xi,\alpha)$. If $F$ is nonempty, write $\theta^-$
+for the predecessor in $F$ of each $\theta\in F\setminus\{\min F\}$ and set
+\[
+\Osc(\xi,\alpha)=
+\bigl\{\theta\in F\setminus\{\min F\}:
+  e_\xi(\theta^-)\leq e_\alpha(\theta^-)\text{ and }e_\xi(\theta)>e_\alpha(\theta)\bigr\}.
+\]
+If $F$ is empty, set $\Osc(\xi,\alpha)=\emptyset$. In both cases,
+$\osc(\xi,\alpha)=|\Osc(\xi,\alpha)|$.
+\end{definition}
+
+The decomposition of oscillation sets used below also appears in the
+proof of Moore's oscillation theorem \cite[Theorem~4.3]{Moore}.
+We give the details for the reader's convenience.
+
+\begin{lemma}\label{lem:osc-bounded}
+If $\alpha\leq\beta<\omega_1$ and $\alpha$ is a limit ordinal,
+there exist $\eta<\alpha$ and $M<\omega$ such that for every $\xi$ with $\eta<\xi<\alpha$,
+\[
+|\osc(\xi,\beta)-\osc(\xi,\alpha)|\leq M.
+\]
+\end{lemma}
+
+\begin{proof}
+The set
+$F=L(\alpha,\beta)\cup\{\xi<\alpha:e_\alpha(\xi)\ne e_\beta(\xi)\}$
+is a finite subset of $\alpha$ by the definition of the lower trace
+and Lemma~\ref{lem:coherent-weights}.
+Choose $\delta<\alpha$ with $F<\delta$.
+
+By Lemma~\ref{lem:lower-traces}\ref{item:trace-limit}, there exists
+$\eta<\alpha$ such that $\delta<\min L(\xi,\alpha)$ whenever $\eta<\xi<\alpha$.
+Fix $\xi$ with $\eta<\xi<\alpha$. Since $L(\alpha,\beta)<\delta$,
+Lemma~\ref{lem:lower-traces}\ref{item:trace-concat} gives
+\[
+L(\xi,\beta)=L(\alpha,\beta)\cup L(\xi,\alpha).
+\]
+Since $L(\alpha,\beta)<\delta<\min L(\xi,\alpha)$, the set
+$L(\xi,\alpha)$ is a nonempty final segment of $L(\xi,\beta)$.
+Thus, for each $\theta\in L(\xi,\alpha)\setminus\{\min L(\xi,\alpha)\}$,
+its predecessor $\theta^-$ in $L(\xi,\alpha)$ is also its predecessor
+in $L(\xi,\beta)$. Since $\delta<\theta^-<\theta$, the choice of $\delta$
+gives $e_\alpha(\theta^-)=e_\beta(\theta^-)$ and
+$e_\alpha(\theta)=e_\beta(\theta)$.
+Thus $\theta\in\Osc(\xi,\alpha)$ if and only if $\theta\in\Osc(\xi,\beta)$.
+
+It follows that $\Osc(\xi,\alpha)\subseteq\Osc(\xi,\beta)$ and that
+\[
+\Osc(\xi,\beta)\setminus\Osc(\xi,\alpha)
+\subseteq
+\bigl(L(\xi,\beta)\setminus\{\min L(\xi,\beta)\}\bigr)
+\setminus
+\bigl(L(\xi,\alpha)\setminus\{\min L(\xi,\alpha)\}\bigr).
+\]
+Since $L(\xi,\beta)$ is the disjoint union of $L(\alpha,\beta)$ and
+$L(\xi,\alpha)$, the set on the right has cardinality
+\[
+(|L(\xi,\beta)|-1)-(|L(\xi,\alpha)|-1)=|L(\alpha,\beta)|.
+\]
+Therefore
+\[
+0\leq \osc(\xi,\beta)-\osc(\xi,\alpha)\leq |L(\alpha,\beta)|.
+\]
+Thus $M=|L(\alpha,\beta)|$ works for all $\xi$ with $\eta<\xi<\alpha$.
+\end{proof}
+
+\begin{theorem}[Moore {\cite[Theorem~4.3]{Moore}}]\label{thm:moore-oscillation}
+Let $k,\ell,n$ be positive integers. Let $\mathcal A$ and $\mathcal B$
+be uncountable families of pairwise disjoint $k$-element and
+$\ell$-element subsets of $\omega_1$, respectively. Then there exist
+$a\in\mathcal A$ and $b_m\in\mathcal B$ for $m<n$ such that
+$a<\min b_m$ for every $m<n$ and
+\[
+\osc(a(i),b_m(j))=\osc(a(i),b_0(j))+m
+\qquad(i<k,\ j<\ell,\ m<n),
+\]
+where $a(i)$ and $b_m(j)$ denote the elements in increasing order.
+\end{theorem}
+
+Let $\T=\mathbb R/\mathbb Z$ be the additive quotient group with the
+quotient topology. Equip each finite power $\T^r$ with the product topology.
+
+\begin{theorem}[Kronecker {\cite[Theorem~6.3]{Travaglini}}]
+Let $r\geq 1$ be an integer and let $a_1,\ldots,a_r\in\mathbb R$.
+If $1,a_1,\ldots,a_r$ are linearly independent over $\mathbb Q$, then
+\[
+\{j(a_1+\mathbb Z,\ldots,a_r+\mathbb Z):j<\omega\} \text{ is dense in } \T^r.
+\]
+\end{theorem}
+
+\subsection{Oscillation columns}
+
+We define two families of functions $\langle p_\alpha:\alpha<\omega_1\rangle$
+and $\langle q_\alpha:\alpha<\omega_1\rangle$ with values in the circle
+group $\T=\mathbb R/\mathbb Z$. Their properties will be used to derive
+$\mathsf{TG}$ from $\add(\M)=\aleph_1$ in Proposition~\ref{prop:add-hfd}.
+The definitions use Moore's oscillation function $\osc$ from
+Subsection~\ref{subsec:oscillation-preliminaries}.
+
+We fix, once and for all, $v=(s,t)\in\T^2$ such that $\{jv:j<\omega\}$ is dense in $\T^2$.
+By Kronecker's theorem, we may take $s=\sqrt{2}+\mathbb Z$ and
+$t=\sqrt{3}+\mathbb Z$, since $1,\sqrt{2},\sqrt{3}$ are linearly independent
+over $\mathbb Q$.
+
+\begin{definition}
+For each $\alpha<\omega_1$, define $p_\alpha,q_\alpha:\alpha\to\T$ by
+\[
+p_\alpha(\xi)=\osc(\xi,\alpha)s,
+\qquad
+q_\alpha(\xi)=\osc(\xi,\alpha)t
+\qquad(\xi<\alpha).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:osc-open-set}
+For every uncountable $B\subseteq\omega_1$ and every nonempty open
+set $O\subseteq\T^2$, there exists
+$\gamma<\omega_1$ such that for every countable
+$\alpha\geq\gamma$, the set $(p_\alpha,q_\alpha)[B\cap\gamma]$ meets $O$.
+\end{lemma}
+
+\begin{proof}
+Fix an uncountable $B\subseteq\omega_1$ and a nonempty open
+set $O\subseteq\T^2$. If no such $\gamma$
+exists, choose $\theta_\rho$, $\alpha_\rho$, and $\xi_\rho$ for $\rho<\omega_1$ recursively such that, for every $\rho<\omega_1$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\theta_\rho\leq\alpha_\rho<\xi_\rho$;
+  \item $\xi_\eta<\theta_\rho$ for $\eta<\rho$;
+  \item $\xi_\rho\in B$;
+  \item $(p_{\alpha_\rho},q_{\alpha_\rho})[B\cap\theta_\rho]\cap O=\emptyset$.
+\end{enumerate}
+
+To see that this is possible, suppose $\theta_\eta$, $\alpha_\eta$, and $\xi_\eta$ have been chosen for all $\eta<\rho$.
+Let $\theta_\rho=\sup_{\eta<\rho}(\xi_\eta+1)$, so (ii) is satisfied.
+By the contradiction hypothesis, there exists $\alpha_\rho\geq\theta_\rho$ such that
+$(p_{\alpha_\rho},q_{\alpha_\rho})[B\cap\theta_\rho]\cap O=\emptyset$, satisfying (iv).
+Since $B$ is uncountable, there exists $\xi_\rho\in B$ with $\xi_\rho>\alpha_\rho$, satisfying (i) and (iii).
+This completes the recursive construction.
+
+Notice that, if $\eta<\rho<\omega_1$, then
+\[
+  \theta_\eta\leq\alpha_\eta<\xi_\eta<\theta_\rho\leq\alpha_\rho<\xi_\rho.
+\]
+Thus, in particular, all three transfinite sequences are strictly increasing.
+
+Let $B'=\{\xi_\rho:\rho<\omega_1\}$ and
+$H=\{\alpha_\rho:\rho<\omega_1\}$. Both sets are uncountable.
+
+Since $\{jv:j<\omega\}$ is dense in $\T^2$, for each $w\in\T^2$
+there exists $j<\omega$ such that $w+jv\in O$. Thus, $\bigcup_{j<\omega}(O-jv)=\T^2$.
+By compactness, there exists $m\geq 1$
+with
+\[\T^2=\bigcup_{j<m}(O-jv).
+\]
+
+Set $\mathcal A=\{\{\xi\}:\xi\in B'\}$ and $\mathcal B=\{\{\alpha\}:\alpha\in H\}$.
+Both $\mathcal A$ and $\mathcal B$ are uncountable. Apply Theorem~\ref{thm:moore-oscillation}
+to $\mathcal A$ and $\mathcal B$ with $k=\ell=1$ and $n=m$.
+There exist $\xi\in B'$ and
+$\alpha_j\in H$ for $j<m$, all above $\xi$, with
+\[
+  \osc(\xi,\alpha_j)=\osc(\xi,\alpha_0)+j \qquad(\forall j<m).
+\]
+Put
+$w=\osc(\xi,\alpha_0)v$. Since $\bigcup_{j<m}(O-jv)=\T^2$, there exists $j<m$ such that $w\in O-jv$. For this $j$,
+\[
+(p_{\alpha_j}(\xi),q_{\alpha_j}(\xi))
+=\bigl(\osc(\xi,\alpha_j)s,\osc(\xi,\alpha_j)t\bigr)
+=\osc(\xi,\alpha_j)v=w+jv\in O.
+\]
+
+Fix $\mu, \rho<\omega_1$ such that $\xi=\xi_\mu$ and $\alpha_j=\alpha_\rho$. Since
+$\xi_\mu<\alpha_\rho$, we have $\mu<\rho$ and hence
+$\xi_\mu\in B\cap\theta_\rho$. This contradicts the choice of
+$\alpha_\rho$.
+\end{proof}
+
+\begin{corollary}\label{cor:osc-density}
+For every uncountable $B\subseteq\omega_1$ there exists
+$\gamma<\omega_1$ such that, for every $\alpha$ such that $\gamma\leq\alpha<\omega_1$,
+the set $(p_\alpha,q_\alpha)[B\cap\gamma]$ is dense in $\T^2$.
+\end{corollary}
+
+\begin{proof}
+Fix an uncountable $B\subseteq\omega_1$
+and a countable base $\mathcal U$ of nonempty open sets in $\T^2$.
+For each $O\in\mathcal U$, take $\gamma_O$ as in
+Lemma~\ref{lem:osc-open-set} and set
+$\gamma=\sup\{\gamma_O:O\in\mathcal U\}<\omega_1$.
+If $\gamma\leq\alpha<\omega_1$, then for each $O\in\mathcal U$
+the set $(p_\alpha,q_\alpha)[B\cap\gamma_O]$ meets $O$
+and is contained in $(p_\alpha,q_\alpha)[B\cap\gamma]$.
+Thus $(p_\alpha,q_\alpha)[B\cap\gamma]$ is dense in $\T^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:osc}
+For each $\gamma<\omega_1$ the set
+$\{(e_\alpha\restr\gamma,p_\alpha\restr\gamma,q_\alpha\restr\gamma):
+  \gamma\leq\alpha<\omega_1\}$
+is countable.
+\end{lemma}
+
+\begin{proof}
+Fix $\gamma<\omega_1$. For each $\gamma\leq\alpha<\omega_1$, put
+$\ell_\alpha=L(\cdot,\alpha)\restr\gamma$.
+By coherence, each $e_\alpha\restr\gamma$ is a finite modification of $e_\gamma$, so
+$\{e_\alpha\restr\gamma:\gamma\leq\alpha<\omega_1\}$ is countable.
+Also, by Lemma~\ref{lem:countable-trace-restrictions}, $\{\ell_\alpha:\gamma\leq\alpha<\omega_1\}$ is countable.
+
+For $\xi<\gamma$, $e:\gamma\to\omega$, and $F\in[\xi]^{<\omega}$, put
+\[
+N_\xi(e,F)=\left|\left\{(\eta,\theta)\in F^2 :
+  \begin{array}{@{}l@{}}
+    \eta<\theta,\quad F\cap(\eta,\theta)=\emptyset,\\
+    e_\xi(\eta)\leq e(\eta),\quad e_\xi(\theta)>e(\theta)
+  \end{array}
+\right\}\right|.
+\]
+By the definition of oscillation, for every $\gamma\leq\alpha<\omega_1$
+and $\xi<\gamma$ we have
+\begin{align*}
+\osc(\xi,\alpha) &= N_\xi(e_\alpha\restr\gamma,\ell_\alpha(\xi)),\\
+(p_\alpha(\xi),q_\alpha(\xi)) &= N_\xi(e_\alpha\restr\gamma,\ell_\alpha(\xi))v.
+\end{align*}
+Now, the set of triples from the statement is countable, since it is the image of the countable set
+$\{(e_\alpha\restr\gamma,\ell_\alpha):\gamma\leq\alpha<\omega_1\}$ under the map
+\[
+(e,\ell)\longmapsto\Bigl(e,
+  \bigl(N_\xi(e,\ell(\xi))s\bigr)_{\xi<\gamma},
+  \bigl(N_\xi(e,\ell(\xi))t\bigr)_{\xi<\gamma}\Bigr).
+\]
+\end{proof}
+
+\subsection{Guessing modulo local ideals}
+
+Assume $\add(\M)=\aleph_1$.
+Since $\T$ is compact, there exists a collection $\mathcal K$ of
+$\aleph_1$ nonempty compact nowhere dense sets whose union is nonmeager.
+Once and for all, we fix the following objects for the rest of this section.
+\begin{itemize}
+  \item Write $\mathcal K=\{K_\nu:\nu<\omega_1\}$.
+  \item Fix a countable dense set $D\subseteq\T$.
+  \item For each $\alpha<\omega_1$, let
+  $\mathcal R_\alpha=\{K_\nu+r:\nu\leq\alpha,\ r\in D\}$.
+  Enumerate $\mathcal R_\alpha$ as $\langle K'_{\alpha,n}:n<\omega\rangle$ with repetitions allowed.
+  \item Let $K_{\alpha,n}=\bigcup_{m\leq n}K'_{\alpha,m}$, so that $\langle K_{\alpha,n}:n<\omega\rangle$ is an increasing sequence of compact nowhere dense sets whose union is $\bigcup\mathcal R_\alpha$.
+  \item Recall that $s$ and $t$ are the coordinates of the fixed pair $v=(s,t)\in\T^2$ used to define the functions $p_\alpha$ and $q_\alpha$ from the previous subsection.
+  \item Let $\mathbb Zs=\{ks:k\in\mathbb Z\}$ be the subgroup of $\T$
+generated by $s$.
+  \item $\langle x_\alpha: \alpha<\omega_1\rangle$ is a sequence of points in $\T$ such that, for every $\alpha<\omega_1$,
+  \[
+  x_\alpha\in \T\setminus\bigcup_{\beta<\alpha}(x_\beta+\mathbb Zs).
+  \]
+  Such a sequence is easily recursively constructed. Notice that if $\alpha\neq \beta$ are countable ordinals, then $x_\alpha+\mathbb Zs$ and $x_\beta+\mathbb Zs$ are distinct cosets of $\mathbb Zs$ in $\T$.
+\end{itemize}
+
+We will use the standard metric on $\T$, that is, the metric $d:\T\times\T\to[0,1/2]$ defined by
+\[
+d(x+\mathbb Z,y+\mathbb Z)=\min_{k\in\mathbb Z}|x-y-k|
+\qquad(x,y\in\mathbb R).
+\]
+This metric induces the quotient topology on $\T$ and is invariant under translations, that is, $d(x+z,y+z)=d(x,y)$ for all $x,y,z\in\T$.
+
+\begin{definition}\label{def:sets}
+For each $\alpha<\omega_1$, define
+\[
+A_\alpha=\left\{\xi<\alpha:\exists n<\omega\, \Big[
+  d(p_\alpha(\xi),x_\alpha)<\frac{1}{2^n}\text{ and }
+ d(q_\alpha(\xi),K_{\alpha,n})<\frac{1}{2^{e_\alpha(\xi)}}\Big]\right\}.
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:dense-guessing}
+For every uncountable $B\subseteq\omega_1$, the set
+$q_\alpha[A_\alpha\cap B]$ is dense in $\T$ for all
+sufficiently large $\alpha<\omega_1$.
+That is:
+\[
+\forall B\in[\omega_1]^{\aleph_1}\ \exists\gamma_B<\omega_1\
+  \forall\alpha\in[\gamma_B,\omega_1)\ (q_\alpha[A_\alpha\cap B]\text{ is dense in }\T).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix an uncountable set $B\subseteq\omega_1$. Using Corollary~\ref{cor:osc-density}, fix $\gamma \in \omega_1$ such that for every $\alpha\geq\gamma$, the set $(p_\alpha,q_\alpha)[B\cap \gamma]$ is dense in $\T^2$. Let $\mathcal U$ be a countable base of nonempty open sets
+in $\T$.
+For each triple $(e,p,q) \in \{(e_\alpha\restr\gamma,p_\alpha\restr\gamma,q_\alpha\restr\gamma):
+  \gamma\leq\alpha<\omega_1\}$, each
+$U\in\mathcal U$, and each $m<\omega$, let
+\[
+O(e,p,q,U,m)=
+\bigcup\left\{B\Big(q(\xi),\frac{1}{2^{e(\xi)}}\Big):\xi\in B\cap\gamma,\,p(\xi)\in U,\,e(\xi)\geq m\right\}
+ ,
+\]
+where $B(y,r)$ is the open ball of radius $r$ centered at $y$ in the metric space $(\T,d)$.
+Let $E=\{(e_\alpha\restr\gamma,p_\alpha\restr\gamma,q_\alpha\restr\gamma):
+  \gamma\leq\alpha<\omega_1\}$ and
+\[\mathcal O=\{O(e,p,q,U,m):(e,p,q)\in E,\,U\in\mathcal U,\,m<\omega\}.
+\]
+By Lemma~\ref{lem:osc}, $\mathcal O$ is countable.
+
+Each $O(e,p,q,U,m)$ is clearly open.
+It is also dense: for any nonempty open
+$V\subseteq\T$, the dense set $(p,q)[B\cap\gamma]$ meets
+$U\times V$ in infinitely many points, so
+$I=\{\xi\in B\cap\gamma:(p(\xi),q(\xi))\in U\times V\}$ is infinite.
+Since $e$ is finite-to-one, the set $F=\{\xi<\gamma:e(\xi)<m\}$
+is finite.
+Fix $\xi\in I\setminus F$. Then $q(\xi)\in V$, and
+since $p(\xi)\in U$ and $e(\xi)\geq m$,
+$q(\xi)\in O(e,p,q,U,m)\cap V$.
+
+Thus,
+\[
+G=\bigcap_{O\in\mathcal O}\bigcap_{r\in D}(O-r)\text{ is comeager in }\T.
+\]
+Since $\bigcup_{\nu<\omega_1}K_\nu$ is nonmeager, it intersects $G$.
+Fix $\nu<\omega_1$ and $z\in K_\nu\cap G$.
+
+Set $\gamma_B=\max\{\nu,\gamma\}$ and fix $\alpha\geq\gamma_B$.
+We show that $q_\alpha[A_\alpha\cap B]$ is dense in $\T$ by showing that the dense set $z+D$ is contained in $\cl(q_\alpha[A_\alpha\cap B])$.
+
+Let $r\in D$. Choose $n$
+such that $z+r\in K_{\alpha,n}$, and choose
+$U\in\mathcal U$ contained in $B(x_\alpha,2^{-n})$.
+Let $(e,p,q)=(e_\alpha\restr\gamma,p_\alpha\restr\gamma,q_\alpha\restr\gamma)$. For each $m<\omega$, since $z+r\in O(e,p,q,U,m)$, there exists $\xi\in B\cap\gamma$ with
+$p_\alpha(\xi)\in U$, $e_\alpha(\xi)\geq m$, and
+\[
+d(q_\alpha(\xi),K_{\alpha,n})
+ \leq d(q_\alpha(\xi),z+r)
+ < \frac{1}{2^{e_\alpha(\xi)}}\leq \frac{1}{2^{m}}.
+\]
+Since $p_\alpha(\xi)\in U$, we have $d(p_\alpha(\xi),x_\alpha)<2^{-n}$.
+The two inequalities show that $n$ witnesses $\xi\in A_\alpha$ (see
+Definition~\ref{def:sets}). Thus, for every $m<\omega$, there exists
+$\xi\in A_\alpha\cap B$ with $d(q_\alpha(\xi),z+r)<2^{-m}$.
+It follows that $z+r\in\cl(q_\alpha[A_\alpha\cap B])$. Since $r$ was
+arbitrary, $z+D\subseteq\cl(q_\alpha[A_\alpha\cap B])$.
+\end{proof}
+
+\begin{definition}\label{def:local-ideal}
+For each limit ordinal $\delta<\omega_1$, let
+\[
+\mathcal I_\delta=
+\{E\subseteq\delta:\exists\eta<\delta\
+  [q_\delta[E\setminus(\eta+1)]\text{ is nowhere dense in }\T]\}.
+\]
+\end{definition}
+Notice that each $\mathcal I_\delta$ is an ideal on $\delta$ containing all bounded subsets of $\delta$.
+We admit improper ideals, that is, we do not require that $\delta\notin\mathcal I_\delta$.
+
+\begin{lemma}\label{lem:local-positive}
+For every uncountable set $B\subseteq\omega_1$ there exists a club $C$
+of limit ordinals such that $A_\delta\cap B\notin\mathcal I_\delta$
+for every $\delta\in C$.
+\end{lemma}
+
+\begin{proof}
+Fix an uncountable set $B\subseteq\omega_1$. For each $\eta<\omega_1$,
+the set $B\setminus(\eta+1)$ is uncountable.
+By Proposition~\ref{prop:dense-guessing}, choose $h(\eta)<\omega_1$ such that, for every ordinal $\alpha$ with $h(\eta)\leq\alpha<\omega_1$,
+\[
+q_\alpha[(A_\alpha\cap B)\setminus(\eta+1)]\text{ is dense in }\T.
+\]
+Let $C=\{\delta<\omega_1:\delta \text{ is a limit ordinal and }h[\delta]\subseteq\delta\}$, which is a club. For each $\delta\in C$ and
+$\eta<\delta$, the image
+$q_\delta[(A_\delta\cap B)\setminus(\eta+1)]$ is dense in $\T$, so $A_\delta\cap B\notin\mathcal I_\delta$.
+\end{proof}
+
+\begin{lemma}\label{lem:local-small}
+If $\alpha<\beta<\omega_1$ and $\alpha$ is a limit ordinal, then
+$A_\alpha\cap A_\beta\in\mathcal I_\alpha$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:osc-bounded}, fix $\eta<\alpha$ and $M\in\omega$
+such that for every $\xi$ with $\eta<\xi<\alpha$,
+$|\osc(\xi,\beta)-\osc(\xi,\alpha)|\leq M$.
+
+Since $x_\beta\notin x_\alpha+\mathbb Zs$, the distance
+$d(x_\beta,x_\alpha+ks)$ is positive for every $k\in\mathbb Z$.
+Thus:
+\[
+a:=\min\{d(x_\beta,x_\alpha+ks):k\in\mathbb Z,\ |k|\leq M\}>0.
+\]
+Fix $N\in\omega$ with $2\cdot 2^{-N}<a$ and let
+$E=(A_\alpha\cap A_\beta)\setminus(\eta+1)$. Put
+\[
+F=K_{\alpha,N}\cup
+ \bigcup_{\substack{\ell\in\mathbb Z\\ |\ell|\leq M}}(K_{\beta,N}-\ell t).
+\]
+
+\begin{claim}
+For every $\xi\in E$,
+$d(q_\alpha(\xi),F)<\max\{2^{-e_\alpha(\xi)},2^{-e_\beta(\xi)}\}$.
+\end{claim}
+
+\begin{proof}[Proof of the claim]
+Fix $\xi\in E$ and set $k=\osc(\xi,\beta)-\osc(\xi,\alpha)$, so that
+$|k|\leq M$. Choose witnesses $n_\alpha,n_\beta$ for
+$\xi\in A_\alpha\cap A_\beta$ as in Definition~\ref{def:sets}.
+Since $p_\beta(\xi)=p_\alpha(\xi)+ks$, the translation invariance of $d$ and the
+first inequality in Definition~\ref{def:sets} give
+\[
+a\leq d(x_\beta,x_\alpha+ks)<2^{-n_\alpha}+2^{-n_\beta}.
+\]
+Thus at least one of $n_\alpha,n_\beta$ is less than $N$, since
+$2\cdot 2^{-N}<a$.
+
+If $n_\alpha<N$, then $K_{\alpha,n_\alpha}\subseteq F$, so the second
+inequality in Definition~\ref{def:sets} gives
+$d(q_\alpha(\xi),F)<2^{-e_\alpha(\xi)}$.
+If $n_\beta<N$, then $K_{\beta,n_\beta}-kt\subseteq K_{\beta,N}-kt\subseteq F$.
+Since $q_\beta(\xi)=q_\alpha(\xi)+kt$, the translation invariance of $d$ and the same
+inequality give
+\[
+d(q_\alpha(\xi),F)
+\leq d(q_\alpha(\xi),K_{\beta,n_\beta}-kt)
+= d(q_\beta(\xi),K_{\beta,n_\beta})
+<2^{-e_\beta(\xi)}.
+\]
+\end{proof}
+
+The set $F$ is compact nowhere dense since it is a finite union of
+compact nowhere dense sets. Fix $r>0$ and choose $m\in\omega$ with
+$2^{-m}\leq r$. By the claim, if $\xi\in E$ and $d(q_\alpha(\xi),F)\geq r$,
+then $e_\alpha(\xi)<m$ or $e_\beta(\xi)<m$. Since both maps are finite-to-one,
+the set $\{\xi\in E:d(q_\alpha(\xi),F)\geq r\}$ is finite.
+Consequently all accumulation points of $q_\alpha[E]$ lie in $F$. It follows that $\cl(q_\alpha[E])\subseteq F\cup q_\alpha[E]$, which is a meager set. Since $\T$ is
+compact Hausdorff, by Baire's category theorem, this
+closure has empty interior, so, by Definition~\ref{def:local-ideal}, $A_\alpha\cap A_\beta\in\mathcal I_\alpha$.
+\end{proof}
+
+\begin{proposition}\label{prop:add-hfd}
+If $\add(\M)=\aleph_1$, then $\mathsf{TG}$ holds.
+\end{proposition}
+
+\begin{proof}
+Let $S=E^{\omega_1}_\omega$ and let $\vec A=\langle A_\delta:\delta\in S\rangle$
+be the sequence from Definition~\ref{def:sets} restricted to $S$.
+By Corollary~\ref{cor:nonreflection}, $S$ satisfies
+clause~(\ref{item:stationarity}) of
+Definition~\ref{def:abstract-hypothesis}.
+
+Fix an uncountable set $B\subseteq\omega_1$.
+Let $C$ be a club as in Lemma~\ref{lem:local-positive}. For each $\delta\in S\cap C$,
+$A_\delta\cap B\notin\mathcal I_\delta$. If $E\subseteq A_\delta$
+belongs to $\J_{\delta,\vec A}$, there exist
+$\gamma<\delta$ and a finite $F\subseteq S\setminus(\delta+1)$ such that
+\[
+  E\subseteq (\gamma+1)\cup\bigcup_{\eta\in F}(A_\delta\cap A_\eta).
+\]
+The bounded set $\gamma+1$ belongs to $\mathcal I_\delta$, and each
+$A_\delta\cap A_\eta$ belongs to $\mathcal I_\delta$ by
+Lemma~\ref{lem:local-small}. Thus $E\in\mathcal I_\delta$.
+It follows that $A_\delta\cap B\notin\J_{\delta,\vec A}$ for every
+$\delta\in S\cap C$. Since $B$ was arbitrary,
+$(S,\vec A)$ witnesses $\mathsf{TG}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:add-dowker}]
+By Propositions~\ref{prop:add-hfd} and~\ref{prop:tg-hfd-equivalence},
+there is an $\mathrm{HFD}_w$ matrix on $\omega_1\times\omega_1$.
+Theorem~\ref{thm:hfd-dowker} gives the required space.
+\end{proof}

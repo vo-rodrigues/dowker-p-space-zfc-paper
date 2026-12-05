@@ -1,0 +1,127 @@
+\section{Introduction}\label{sec:introduction}
+
+The question of whether every normal Hausdorff topological space has a
+normal product with the unit interval has its origins in Homotopy Theory.
+Borsuk proved that if $f\colon X\to Y$ is continuous, where $X$ is a metrizable space and $Y$ is an absolute neighborhood retract, then for every closed set
+$A\subseteq X$, every homotopy $h\colon A\times[0,1]\to Y$ starting at $f|_A$ extends
+to a homotopy on $X$ starting at $f$ \cite{Borsuk1937}. By also assuming that $Y$ is separable and \v{C}ech-complete, Dowker extended
+the theorem to \emph{binormal} spaces, those for which both $X$ and
+$X\times[0,1]$ are normal \cite{DowkerHomotopy1956}. Dowker also
+proved that a normal Hausdorff space $X$ is binormal if and only if it is
+\emph{countably paracompact}, meaning that every countable open cover of
+$X$ has a locally finite open refinement \cite[Theorem~4]{Dowker}.
+A \emph{Dowker space} is a normal Hausdorff space that fails to be
+countably paracompact.
+
+The first ever example of a Dowker space, which had cardinality $\aleph_1$, is due to Mary Ellen Rudin, who constructed a Dowker space from a Suslin line in 1955 \cite{RudinSouslin}.
+At that time, it was not known whether Suslin trees were consistent with $\ZFC$.
+In 1971, she provided the first example in $\ZFC$
+\cite{Rudin}, which has cardinality $(\aleph_\omega)^{\aleph_0}$.
+The latter space is a $P$-space, meaning that any countable intersection
+of open sets is open.
+
+The surprising difficulty of constructing Dowker spaces originated a search for new examples.
+In particular, since the existence of Suslin trees is independent of $\ZFC$, it was natural to ask whether there are Dowker spaces of cardinality $\aleph_1$ in $\ZFC$ alone.
+A countable normal Hausdorff space
+is paracompact, so the first possible cardinality of a Dowker space is
+$\aleph_1$. Whether $\ZFC$ proves the existence of a Dowker space of that
+size is Problem~8 in Hru\v{s}\'ak and Moore's list of twenty problems in
+set-theoretic topology published in Open Problems in Topology II \cite{HrusakMoore}.
+
+Juh\'asz, Kunen and Rudin constructed a Dowker space of cardinality
+$\aleph_1$ under the continuum hypothesis \cite[Section~2]{JuhaszKunenRudin}.
+De Caux obtained a collectionwise normal Dowker space under $\clubsuit$
+\cite{deCaux}.
+Todor\v{c}evi\'c obtained an example from a Luzin set
+\cite[p.~53]{TodorcevicPartition} (see also \cite{SzeptyckiLuzin}).
+All these results are consistent with $\ZFC$.
+
+In 1996, Balogh obtained a Dowker space of size $2^{\aleph_0}$ in $\ZFC$ alone
+\cite{Balogh}, giving one of the greatest steps in the search for small Dowker spaces in $\ZFC$ since Rudin's constructions.
+Two years later, Kojman and Shelah constructed a Dowker space of size
+$\aleph_{\omega+1}$ \cite{KojmanShelah}.
+
+More recently, Rinot and Shalev gave constructions of small Dowker
+spaces from a weakening of $\clubsuit$ called $\clubsuit_{\mathrm{AD}}$ \cite{RinotShalev}.
+Rinot, Shalev and
+Todor\v{c}evi\'c showed that $\diamondsuit(\mathfrak b)$ and the stick
+principle each suffice for the existence of a Dowker space of cardinality $\aleph_1$
+\cite{RinotShalevTodorcevic}.
+
+
+In this paper, we prove that the existence of an
+$\mathrm{HFD}_w$ matrix implies that a Dowker space of cardinality $\aleph_1$ exists.
+More strongly, we prove the following.
+
+\begin{maintheorem}\label{thm:hfd-dowker}
+Under the existence of an $\mathrm{HFD}_w$ matrix,
+there exists a collectionwise ultranormal
+Hausdorff Dowker space of cardinality
+$\aleph_1$ with a nonnormal square.
+\end{maintheorem}
+
+We recall the definition of an $\mathrm{HFD}_w$ matrix in Definition~\ref{def:hfd-w}.
+A space is \emph{collectionwise
+ultranormal} if every nonempty discrete family of nonempty closed sets
+admits an expansion by a clopen partition of the space.
+
+
+The existence of an $\mathrm{HFD}_w$ matrix on $\omega_1\times\omega_1$
+is consistent with $\mathrm{MA}+\neg\mathrm{CH}$ (see
+\cite[4.3 and~5.8]{JuhaszHFD} and
+\cite[Theorem~3.4 and Corollary~3.6]{LSoukup}).
+Thus Theorem~\ref{thm:hfd-dowker} yields the following, as a corollary.
+
+\begin{maintheorem}\label{thm:MA-dowker}
+The existence of a collectionwise ultranormal Dowker space of cardinality $\aleph_1$ with a nonnormal square is consistent with $\mathrm{MA}+\neg\mathrm{CH}$.
+\end{maintheorem}
+
+Since $\diamondsuit(\mathfrak b)$ implies the existence of a Dowker space of cardinality $\aleph_1$, it is natural to ask whether the same conclusion holds under $\mathfrak b=\aleph_1$ \cite[p.~236]{SzeptyckiSmallDowker}.
+We prove that, actually, $\add(\M)=\aleph_1$ suffices by showing that this hypothesis implies the existence of an $\mathrm{HFD}_w$ matrix.
+Here, $\add(\M)$ is the least cardinality of a collection of meager subsets of the real line whose union is not meager.
+It is well-known that $\add(\M)\leq\mathfrak b$ \cite{blass}.
+
+\begin{maintheorem}\label{thm:add-dowker}
+If $\add(\M)=\aleph_1$, then there exists an $\mathrm{HFD}_w$ matrix
+on $\omega_1\times\omega_1$, and hence a collectionwise ultranormal Dowker space of cardinality $\aleph_1$ with a nonnormal square.
+\end{maintheorem}
+
+Now we turn to the question of whether there exist small Dowker $P$-spaces in $\ZFC$.
+Every normal $P$-space of cardinality $\leq\aleph_1$ is countably paracompact
+\cite[Theorem~4.3]{Misra1972}.
+Thus, the smallest possible cardinality of a Dowker $P$-space is $\aleph_2$.
+
+Under $\mathrm{CH}$
+and $\diamondsuit(E^{\omega_2}_{\omega_1})$, LaBerge constructed a locally
+Lindel\"of Dowker $P$-space of size $\aleph_2$ \cite{LaBerge}. Szeptycki
+obtained another Dowker $P$-space of the same size from the principle
+$\diamondsuit^*(S)$ for some stationary $S\subseteq E^{\omega_2}_{\omega_1}$
+\cite[Theorem~4]{Szeptycki}, and Rinot and Shalev obtained such a space
+from $\mathrm{P}^{-}_{\omega_1}(\omega_2,2,\omega_2\sqsubseteq,\omega_1,
+\{E^{\omega_2}_{\omega_1}\})$ \cite[Proposition~5.1]{RinotShalev}.
+Kasai obtained a Dowker $P$-space of size $\aleph_2$ whose square is
+itself Dowker under $\clubsuit^{2}_{\mathrm{AD}}(\{E^{\omega_2}_{\omega_1}\},
+\omega,\omega_1;2)$
+\cite{Kasai}.
+
+In this paper, we present a $\ZFC$ construction of a Dowker $P$-space of cardinality $\aleph_2$.
+More specifically, we prove the following.
+
+\begin{maintheorem}[$\ZFC$]\label{thm:main}
+There exists a collectionwise ultranormal locally Lindelöf Hausdorff Dowker $P$-space
+$Y$ of cardinality $\aleph_2$ and character $\aleph_1$ whose square is
+nonnormal.
+\end{maintheorem}
+
+As a corollary of the construction, we answer a question from Fremlin \cite[Problem FG]{FremlinProblems} by showing that the Dowker space from Theorem~\ref{thm:main} admits a Baire probability measure with no Borel extension in Corollary~\ref{cor:walk-baire-extension}.
+
+We finish this section by outlining the structure of the paper.
+
+\begin{itemize}
+  \item Section~\ref{sec:hypothesis} introduces the trace guessing hypothesis
+  and proves its equivalence to the existence of an $\mathrm{HFD}_w$ matrix.
+  \item Section~\ref{sec:topology} constructs the space of
+  Theorem~\ref{thm:hfd-dowker}.
+  \item Section~\ref{sec:meager-ideal} proves Theorem~\ref{thm:add-dowker}.
+  \item Section~\ref{sec:p-space} proves Theorem~\ref{thm:main}.
+\end{itemize}
