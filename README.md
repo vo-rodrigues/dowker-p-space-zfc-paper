@@ -61,6 +61,9 @@ revisions of the proofs, grammar, LaTeX formatting and bibliographic research.
 
 ## License
 
-The paper and its LaTeX sources are licensed under the
+The preprint and its Lean formalization are licensed under the
 [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
-See [LICENSE](LICENSE) for the scope and suggested attribution.
+The complete license text is in [LICENSE](LICENSE).
+
+Copyright 2026 Vinicius de Oliveira Rodrigues and Rodrigo Rey Carvalho.
+For attribution, use the citation above.

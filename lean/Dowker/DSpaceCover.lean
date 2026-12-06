@@ -1,6 +1,10 @@
-import Dowker.DWalks
-import Dowker.DSpaceTransport
-import Dowker.TopologicalLemmas
+module
+
+public import Dowker.DWalks
+public import Dowker.DSpaceTransport
+public import Dowker.TopologicalLemmas
+
+@[expose] public section
 
 /-!
 # The large closed subspace and its increasing height cover

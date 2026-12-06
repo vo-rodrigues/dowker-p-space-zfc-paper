@@ -1,6 +1,10 @@
-import Dowker.DSpaceCover
-import Mathlib.Topology.Separation.GDelta
-import Mathlib.Topology.UrysohnsLemma
+module
+
+public import Dowker.DSpaceCover
+public import Mathlib.Topology.Separation.GDelta
+public import Mathlib.Topology.UrysohnsLemma
+
+@[expose] public section
 
 /-!
 # The square of the large closed subspace is not normal

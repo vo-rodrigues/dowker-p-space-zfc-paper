@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: A Dowker P-space of cardinality ℵ₂ in ZFC
+  description: >-
+    The formalization constructs small Dowker spaces with nonnormal squares.
+    It obtains a collectionwise ultranormal Dowker space of cardinality ℵ₁
+    from a weakly hereditarily finally dense matrix, and constructs such a
+    matrix when the additivity of the meager ideal is ℵ₁. Minimal walks give
+    a collectionwise ultranormal, locally Lindelöf Dowker P-space of
+    cardinality ℵ₂ and character ℵ₁ whose square is nonnormal.
+  authors:
+    - Vinicius de Oliveira Rodrigues
+  responsible_maintainers:
+    - Vinicius de Oliveira Rodrigues
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.GN, math.LO]
+  msc2020: ["54D20", "54A25", "03E17"]
+sources:
+  - title: A Dowker P-space of cardinality ℵ₂ in ZFC
+    authors:
+      - Vinicius de Oliveira Rodrigues
+      - Rodrigo Rey Carvalho
+    id: https://vo-rodrigues.github.io/dowker-p-space-zfc-paper/dowker-preprint.pdf
+    type: paper
+    location: Theorems A, C, and D and their proofs in the accompanying 2026 preprint
+    relationship: formalizes
+    license: CC-BY-4.0
+  - title: A solution to the L space problem
+    authors:
+      - Justin Tatch Moore
+    id: https://doi.org/10.1090/S0894-0347-05-00517-5
+    type: paper
+    relationship: background
+    note: Source of the lower traces and oscillation theory used in Theorem C.
+related_formalizations:
+  - id: Earlier unpublished Lean development of the Dowker preprint
+    relationship: adapts
+    note: Theorem C reuses the earlier development of oscillations and category.
+status:
+  scope: >-
+    The three submitted declarations are Theorems A, C, and D.
+    Theorem B, a relative consistency result, and the further corollaries
+    of the preprint are outside the scope of this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6.2 Sol]
+      framework: OpenAI Codex
+      tool_setup: Codex authored and repaired Lean proofs and checked builds and axioms.
+  notes: >-
+    The maintainer supplied and directed the task against the preprint.
+    Codex produced the Lean development, adapting code from an earlier version
+    for Theorem C, and prepared the submission.
+fidelity:
+  divergences: >-
+    No known change to the hypotheses or conclusions of the submitted theorems.
+    Finite binary patterns are represented by total binary functions tested on
+    their finite domains. Local Lindelöfness is expressed by a basis of
+    Lindelöf neighborhoods, as provided by the construction in the preprint.
+review:
+  status: self-assessed
+  notes: >-
+    An AI-assisted statement audit compared all three declarations with the
+    preprint. The proof audit used Lean's kernel and its axiom report.
+    Independent human review of the Lean formalization is unrecorded.
+alignment:
+  namespace: Dowker
+  statements:
+    - source: Theorem A
+      lean: Dowker.theoremA
+      module: Dowker.TheoremA
+      status: proved
+    - source: Theorem C
+      lean: Dowker.theoremC
+      module: Dowker.TheoremC
+      status: proved
+    - source: Theorem D
+      lean: Dowker.theoremD
+      module: Dowker.TheoremD
+      status: proved
+acknowledgements: The proof development uses Lean and Mathlib.

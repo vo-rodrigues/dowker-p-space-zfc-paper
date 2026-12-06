@@ -1,7 +1,11 @@
-import Dowker.DSpaceFiniteBound
-import Dowker.DSpaceTopology
-import Dowker.DWalks
-import Dowker.TopologicalLemmas
+module
+
+public import Dowker.DSpaceFiniteBound
+public import Dowker.DSpaceTopology
+public import Dowker.DWalks
+public import Dowker.TopologicalLemmas
+
+@[expose] public section
 
 /-!
 # Cardinality and character of the walk space

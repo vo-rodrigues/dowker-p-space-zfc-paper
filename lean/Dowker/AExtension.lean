@@ -1,4 +1,8 @@
-import Dowker.ALevels
+module
+
+public import Dowker.ALevels
+
+@[expose] public section
 
 /-! # Extending discrete-valued maps on the trace space
 

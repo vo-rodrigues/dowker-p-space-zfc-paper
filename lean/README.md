@@ -10,8 +10,9 @@ The three statements follow the [introduction of the preprint](../sections/intro
 
 [Challenge.lean](Challenge.lean) contains the three theorem declarations with
 proof holes. [Solution.lean](Solution.lean) loads the matching declarations from
-the proof modules. Both entry points use the same definitions and propositions
-from [Statements.lean](Dowker/Statements.lean), and are built separately.
+the proof modules. The challenge states its definitions directly and imports
+Mathlib. The formal proof uses the matching definitions in
+[Statements.lean](Dowker/Statements.lean).
 
 Theorem C reuses the development of minimal walks, oscillations, and the
 category argument from an earlier version of the formalization, with a new

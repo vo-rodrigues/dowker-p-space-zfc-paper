@@ -1,8 +1,12 @@
-import Dowker.DSpaceFiniteBound
-import Dowker.DSpaceTopology
-import Dowker.TopologicalLemmas
-import Mathlib.SetTheory.Cardinal.Arithmetic
-import Mathlib.Tactic.Choose
+module
+
+public import Dowker.DSpaceFiniteBound
+public import Dowker.DSpaceTopology
+public import Dowker.TopologicalLemmas
+public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 /-!
 # Constancy on tails of the walk space

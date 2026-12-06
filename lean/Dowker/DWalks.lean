@@ -1,5 +1,9 @@
-import Mathlib.SetTheory.Cardinal.Cofinality.Club
-import Mathlib.SetTheory.Cardinal.Regular
+module
+
+public import Mathlib.SetTheory.Cardinal.Cofinality.Club
+public import Mathlib.SetTheory.Cardinal.Regular
+
+@[expose] public section
 
 /-!
 # Minimal walks
@@ -29,7 +33,7 @@ variable {I : Type*} [LinearOrder I] {special : I → Prop}
 variable (c : CSequence special)
 variable {α β δ ξ γ : I}
 
-private theorem tail_nonempty (h : α < β) : (c.ladder β ∩ Ici α).Nonempty :=
+theorem tail_nonempty (h : α < β) : (c.ladder β ∩ Ici α).Nonempty :=
   c.cofinal h
 
 variable [WellFoundedLT I]

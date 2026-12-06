@@ -1,4 +1,8 @@
-import Dowker.Statements
+module
+
+public import Dowker.Statements
+
+@[expose] public section
 
 /-!
 # Discrete families and countable covers

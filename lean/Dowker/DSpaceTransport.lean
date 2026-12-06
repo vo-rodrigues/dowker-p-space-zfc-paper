@@ -1,6 +1,10 @@
-import Dowker.DSpaceFiniteBound
-import Dowker.DSpaceTopology
-import Mathlib.SetTheory.Cardinal.Cofinality.Club
+module
+
+public import Dowker.DSpaceFiniteBound
+public import Dowker.DSpaceTopology
+public import Mathlib.SetTheory.Cardinal.Cofinality.Club
+
+@[expose] public section
 
 /-!
 # Transport of closed sets along the walks

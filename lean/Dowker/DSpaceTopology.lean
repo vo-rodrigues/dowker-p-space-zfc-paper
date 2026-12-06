@@ -1,5 +1,9 @@
-import Dowker.Statements
-import Mathlib.Tactic.Choose
+module
+
+public import Dowker.Statements
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 /-!
 # The topology from walk lengths

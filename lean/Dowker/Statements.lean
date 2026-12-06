@@ -1,12 +1,16 @@
-import Dowker.MeagerIdeal
-import Dowker.OmegaOne
-import Mathlib.SetTheory.Cardinal.Ordinal
-import Mathlib.Topology.Clopen
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.GDelta.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Dowker.MeagerIdeal
+public import Dowker.OmegaOne
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.Topology.Clopen
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.GDelta.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 /-!
 # Statements of Theorems A, C and D

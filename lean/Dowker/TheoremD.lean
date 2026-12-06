@@ -1,6 +1,10 @@
-import Dowker.DSpaceCharacter
-import Dowker.DSpaceExtension
-import Dowker.DSpaceSquare
+module
+
+public import Dowker.DSpaceCharacter
+public import Dowker.DSpaceExtension
+public import Dowker.DSpaceSquare
+
+@[expose] public section
 
 /-!
 # Theorem D

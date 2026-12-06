@@ -1,12 +1,16 @@
-import Mathlib.Algebra.Order.Ring.Int
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Nat.Find
-import Mathlib.Data.Set.Pairwise.Basic
-import Mathlib.Tactic.ByContra
-import Mathlib.Tactic.Choose
-import Mathlib.Topology.Basic
+module
+
+public import Mathlib.Algebra.Order.Ring.Int
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Set.Pairwise.Basic
+public import Mathlib.Tactic.ByContra
+public import Mathlib.Tactic.Choose
+public import Mathlib.Topology.Basic
+
+@[expose] public section
 
 /-!
 # Disjoint large closed sets in the walk space

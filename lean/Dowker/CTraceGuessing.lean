@@ -1,6 +1,10 @@
-import Dowker.ATrace
-import Dowker.ClubGuessing
-import Mathlib.SetTheory.Cardinal.Continuum
+module
+
+public import Dowker.ATrace
+public import Dowker.ClubGuessing
+public import Mathlib.SetTheory.Cardinal.Continuum
+
+@[expose] public section
 
 /-!
 # Trace guessing yields a weak HFD matrix

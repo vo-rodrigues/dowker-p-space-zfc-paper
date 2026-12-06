@@ -1,6 +1,8 @@
-import Dowker.TheoremA
-import Dowker.TheoremC
-import Dowker.TheoremD
+module
+
+public import Dowker.TheoremA
+public import Dowker.TheoremC
+public import Dowker.TheoremD
 
 /-!
 # Solution

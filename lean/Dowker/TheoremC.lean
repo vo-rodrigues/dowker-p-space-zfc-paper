@@ -1,11 +1,15 @@
-import Dowker.CTraceGuessing
-import Dowker.CircleCosets
-import Dowker.IdealGuessDensity
-import Dowker.MeagreAdditivity
-import Dowker.SmallIntersections
-import Dowker.TheoremA
-import Dowker.TorusOscillation
-import Mathlib.Analysis.Normed.Group.AddCircle
+module
+
+public import Dowker.CTraceGuessing
+public import Dowker.CircleCosets
+public import Dowker.IdealGuessDensity
+public import Dowker.MeagreAdditivity
+public import Dowker.SmallIntersections
+public import Dowker.TheoremA
+public import Dowker.TorusOscillation
+public import Mathlib.Analysis.Normed.Group.AddCircle
+
+@[expose] public section
 
 /-!
 # Theorem C

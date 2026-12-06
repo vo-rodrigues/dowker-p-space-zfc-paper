@@ -1,7 +1,11 @@
-import Dowker.ATrace
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.UrysohnsLemma
+module
+
+public import Dowker.ATrace
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.UrysohnsLemma
+
+@[expose] public section
 
 /-! # The trace space on `ω₁ × ℕ`
 

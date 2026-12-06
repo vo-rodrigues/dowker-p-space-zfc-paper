@@ -1,5 +1,9 @@
-import Dowker.Statements
-import Dowker.LimitClub
+module
+
+public import Dowker.Statements
+public import Dowker.LimitClub
+
+@[expose] public section
 
 /-! # Trace guessing from a weak HFD matrix
 

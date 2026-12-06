@@ -1,6 +1,10 @@
-import Dowker.AExtension
-import Dowker.TopologicalLemmas
-import Mathlib.SetTheory.Cardinal.Arithmetic
+module
+
+public import Dowker.AExtension
+public import Dowker.TopologicalLemmas
+public import Mathlib.SetTheory.Cardinal.Arithmetic
+
+@[expose] public section
 
 /-! # Theorem A
 
