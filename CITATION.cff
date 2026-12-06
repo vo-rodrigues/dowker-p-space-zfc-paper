@@ -2,19 +2,19 @@ cff-version: 1.2.0
 message: "Please cite this preprint using the metadata below."
 title: "A Dowker P-space of cardinality ℵ₂ in ZFC"
 authors:
-  - family-names: "de Oliveira Rodrigues"
-    given-names: "Vinicius"
   - family-names: "Carvalho"
     given-names: "Rodrigo Rey"
+  - family-names: "de Oliveira Rodrigues"
+    given-names: "Vinicius"
 license: CC-BY-4.0
 preferred-citation:
   type: unpublished
   title: "A Dowker P-space of cardinality ℵ₂ in ZFC"
   authors:
-    - family-names: "de Oliveira Rodrigues"
-      given-names: "Vinicius"
     - family-names: "Carvalho"
       given-names: "Rodrigo Rey"
+    - family-names: "de Oliveira Rodrigues"
+      given-names: "Vinicius"
   year: 2026
   status: preprint
   license: CC-BY-4.0
