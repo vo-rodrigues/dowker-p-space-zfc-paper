@@ -612,22 +612,6 @@ local base is an open singleton. The non-isolated point therefore has
 uncountable character, and $\chi(Y)=\aleph_1$.
 \end{proof}
 
-\begin{proposition}\label{prop:walk-borel}
-Every subset of $Y$ is Borel.
-\end{proposition}
-
-\begin{proof}
-For each $j\in\mathbb Z$, the set $V_j=\{(\xi,k)\in Y:k\geq j\}$ is open
-by Definition~\ref{def:space-omega-2}. Thus $L_j=V_j\setminus V_{j+1}$
-is Borel. Each basic neighborhood of $(\xi,j)\in L_j$ meets $L_j$ only
-at $(\xi,j)$, so $L_j$ is discrete. Every subset of $L_j$ is therefore
-the intersection of $L_j$ with an open subset of $Y$, and is Borel in
-$Y$. For every $A\subseteq Y$, the equality
-$A=\bigcup_{j\in\mathbb Z}(A\cap L_j)$ expresses $A$ as a countable
-union of Borel sets.
-Thus, $A$ is Borel in $Y$.
-\end{proof}
-
 Now we are ready to prove the main theorem of this section.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -648,7 +632,24 @@ Proposition~\ref{prop:walk-nonnormal-square}, $Y^2$ is not
 normal.
 \end{proof}
 
-As a corollary of the construction, we answer a question from Fremlin \cite[Problem FG]{FremlinProblems}.
+As a corollary of the construction, we answer a question from Fremlin \cite[Problem FG]{FremlinProblems},
+asking whether every Baire probability measure in a normal space can be extended to a Borel measure.
+
+\begin{proposition}\label{prop:walk-borel}
+Every subset of $Y$ is Borel.
+\end{proposition}
+
+\begin{proof}
+For each $j\in\mathbb Z$, the set $V_j=\{(\xi,k)\in Y:k\geq j\}$ is open
+by Definition~\ref{def:space-omega-2}. Thus $L_j=V_j\setminus V_{j+1}$
+is Borel. Each basic neighborhood of $(\xi,j)\in L_j$ meets $L_j$ only
+at $(\xi,j)$, so $L_j$ is discrete. Every subset of $L_j$ is therefore
+the intersection of $L_j$ with an open subset of $Y$, and is Borel in
+$Y$. For every $A\subseteq Y$, the equality
+$A=\bigcup_{j\in\mathbb Z}(A\cap L_j)$ expresses $A$ as a countable
+union of Borel sets.
+Thus, $A$ is Borel in $Y$.
+\end{proof}
 
 \begin{corollary}\label{cor:walk-baire-extension}
 The space $Y$ from Theorem~\ref{thm:main} admits a
