@@ -1,6 +1,6 @@
 # A Dowker P-space of cardinality ℵ₂ in ZFC
 
-**Vinicius de Oliveira Rodrigues** and **Rodrigo Rey Carvalho**
+**Rodrigo Rey Carvalho** and **Vinicius de Oliveira Rodrigues**
 
 [![Download the preprint (PDF)](https://img.shields.io/badge/Read_the_preprint-PDF-0969DA?style=for-the-badge)](https://vo-rodrigues.github.io/dowker-p-space-zfc-paper/dowker-preprint.pdf)
 
@@ -44,7 +44,7 @@ Theorems A, C, and D. It uses Lean 4 and Mathlib.
 
 ```bibtex
 @unpublished{rodriguescarvalho2026dowker,
-  author = {de Oliveira Rodrigues, Vinicius and Carvalho, Rodrigo Rey},
+  author = {Carvalho, Rodrigo Rey and de Oliveira Rodrigues, Vinicius},
   title  = {A {Dowker} {$P$}-space of cardinality {$\aleph_2$} in {ZFC}},
   year   = {2026},
   note   = {Preprint}
@@ -65,5 +65,5 @@ The preprint and its Lean formalization are licensed under the
 [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
 The complete license text is in [LICENSE](LICENSE).
 
-Copyright 2026 Vinicius de Oliveira Rodrigues and Rodrigo Rey Carvalho.
+Copyright 2026 Rodrigo Rey Carvalho and Vinicius de Oliveira Rodrigues.
 For attribution, use the citation above.

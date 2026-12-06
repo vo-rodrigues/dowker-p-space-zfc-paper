@@ -20,8 +20,8 @@ classification:
 sources:
   - title: A Dowker P-space of cardinality ℵ₂ in ZFC
     authors:
-      - Vinicius de Oliveira Rodrigues
       - Rodrigo Rey Carvalho
+      - Vinicius de Oliveira Rodrigues
     id: https://vo-rodrigues.github.io/dowker-p-space-zfc-paper/dowker-preprint.pdf
     type: paper
     location: Theorems A, C, and D and their proofs in the accompanying 2026 preprint
