@@ -35,6 +35,11 @@ The output is `build/main.pdf`. The manuscript starts at [main.tex](main.tex),
 with its sections in [sections/](sections/) and its bibliography in
 [references.bib](references.bib).
 
+## Lean formalization
+
+The [Lean project](lean/README.md) contains the challenges and solutions for
+Theorems A, C, and D. It uses Lean 4 and Mathlib.
+
 ## Citation
 
 ```bibtex
